@@ -21,11 +21,11 @@ function Navigation() {
     ];
 
     return (
-      <nav className="fixed top-0 left-0 right-0 bg-[var(--bg-color)] backdrop-blur-md border-b border-[var(--border-color)] z-50" data-name="navigation" data-file="components/Navigation.js">
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[rgba(255,255,255,0.08)]" style={{ background: 'rgba(0, 0, 0, 0.88)', backdropFilter: 'blur(14px)' }} data-name="navigation" data-file="components/Navigation.js">
         <div className="max-w-6xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="text-xl font-bold text-[var(--primary-color)] cursor-pointer" onClick={() => scrollToSection('home')}>
-              Ekansh Patidar
+            <div className="text-xl font-bold cursor-pointer" onClick={() => scrollToSection('home')}>
+              <span className="text-white">Ekansh Patidar</span>
             </div>
 
             <div className="hidden md:flex items-center space-x-6">
@@ -33,18 +33,17 @@ function Navigation() {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="relative text-[var(--text-secondary)] hover:text-[var(--text-primary)] px-2 py-2 transition-all duration-300 group"
+                  className="relative text-[rgba(255,255,255,0.6)] hover:text-white px-2 py-2 transition-all duration-300 group"
                 >
                   {item.label}
-                  {/* Gradient underline on hover */}
-                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#14B8A6] to-[#2563EB] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full"></span>
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full"></span>
                 </button>
               ))}
             </div>
 
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden text-[var(--text-primary)]"
+              className="md:hidden text-white"
             >
               <div className={`icon-${isOpen ? 'x' : 'menu'} text-2xl`}></div>
             </button>
@@ -56,7 +55,7 @@ function Navigation() {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left text-[var(--text-secondary)] hover:text-[var(--primary-color)] transition-colors py-2"
+                  className="block w-full text-left text-[rgba(255,255,255,0.6)] hover:text-white transition-colors py-2"
                 >
                   {item.label}
                 </button>

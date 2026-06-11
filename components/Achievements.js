@@ -23,17 +23,17 @@ function Achievements() {
     ];
 
     return (
-      <section id="achievements" className="section-padding bg-[var(--bg-secondary)]/50" data-name="achievements" data-file="components/Achievements.js">
+      <section id="achievements" className="section-padding" style={{ background: 'rgba(10,10,10,0.5)' }} data-name="achievements" data-file="components/Achievements.js">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12"><span className="gradient-text">Achievements</span></h2>
+          <h2 className="text-5xl font-bold mb-12"><span className="text-white">Achievements</span></h2>
           <div className="grid md:grid-cols-3 gap-6">
             {achievements.map((achievement, index) => (
               <div key={index} className="glass-card rounded-xl p-6 text-center hover:glow-effect transition-all duration-300">
-                <div className="w-16 h-16 rounded-full bg-[var(--secondary-color)] flex items-center justify-center mx-auto mb-4">
-                  <div className={`icon-${achievement.icon} text-2xl text-[var(--primary-color)]`}></div>
+                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                  <div className={`icon-${achievement.icon} text-2xl text-white`}></div>
                 </div>
-                <h3 className="text-xl font-bold text-[var(--text-primary)] mb-2">{achievement.title}</h3>
-                <p className="text-[var(--text-secondary)] mb-3">{achievement.description}</p>
+                <h3 className="text-xl font-bold text-white mb-2">{achievement.title}</h3>
+                <p className="text-[rgba(255,255,255,0.6)] mb-3">{achievement.description}</p>
                 {achievement.links && (
                   <div className="flex justify-center gap-3">
                     {achievement.links.map((link, i) => (
@@ -42,7 +42,7 @@ function Achievements() {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[var(--primary-color)] hover:text-[#3b82f6] transition-colors text-sm"
+                        className="text-white hover:text-[rgba(255,255,255,0.7)] transition-colors text-sm"
                       >
                         {link.label}
                       </a>
