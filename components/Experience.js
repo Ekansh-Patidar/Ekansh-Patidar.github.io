@@ -1,14 +1,21 @@
 // Experience section — Vertical S-curve trajectory
+// Cards show a summary only; full details open in a modal via "View details"
 // Add new experiences to the array -> they auto-stack with alternating curves
 
 const EXPERIENCES = [
   {
-    role: 'Engineering Intern',
+    role: 'Summer Intern',
     company: 'Persistent Systems',
     companyUrl: 'https://www.persistent.com/',
     location: 'Remote',
     duration: 'Jun 2023 – Aug 2023',
+    summary: 'Built DBMS mini-projects and strengthened SQL, schema design, and data structures fundamentals.',
     tags: ['SQL', 'DBMS', 'Data Structures'],
+    highlights: [
+      { value: 'SQL', label: 'Core Focus' },
+      { value: 'DBMS', label: 'Domain' },
+      { value: 'Certified', label: 'Outcome' }
+    ],
     points: [
       'Developed DBMS mini-projects with optimized schema design',
       'Wrote efficient SQL queries and practiced normalization techniques',
@@ -22,7 +29,13 @@ const EXPERIENCES = [
     companyUrl: 'https://www.linkedin.com/company/safarwanderlust/',
     location: 'Indore',
     duration: 'Jan 2024 – Apr 2024',
+    summary: 'Built an internal operations platform managing 200+ leads, cutting manual processing time by ~30%.',
     tags: ['React', 'React Query', 'Internal Tools'],
+    highlights: [
+      { value: '200+', label: 'Leads Managed' },
+      { value: '~40%', label: 'Fewer Mismatches' },
+      { value: '~30%', label: 'Time Saved' }
+    ],
     points: [
       'Built an internal operations platform to manage 200+ leads and ongoing trips',
       'Implemented real-time data sync using React Query for seamless updates',
@@ -30,18 +43,150 @@ const EXPERIENCES = [
       'Cut manual processing time by ~30% with automated workflows',
       'Designed responsive UI for field employees across devices'
     ]
-  }
+  },
   // Add more experiences here -> they auto-alternate left/right
+  {
+    role: 'Product Manager Intern',
+    company: 'Krypton AI Technologies',
+    companyUrl: 'https://www.linkedin.com/company/krypton-ai-technologies-private-limited/',
+    location: 'Remote',
+    duration: 'Jun 2026 – Present',
+    summary: 'Driving 0-to-1 product definition for a property management SaaS platform — research, PRD, and UML modelling.',
+    tags: ['Product Discovery', 'PRD', 'UML Modelling', 'Market Research', 'Stakeholder Management', '0-to-1'],
+    highlights: [
+      { value: '15+', label: 'User Interviews' },
+      { value: '50+', label: 'Requirements' },
+      { value: '8', label: 'Core Modules' }
+    ],
+    points: [
+      'Led market and competitive research across 5+ Indian proptech products to define customer segmentation and MVP scope for a property management SaaS platform',
+      'Conducted 15+ stakeholder and user interviews to uncover how Indian property owners manage rent, tenants, and maintenance workflows',
+      'Authored the Product Requirements Document, consolidating 50+ functional requirements across 8 core modules including Dashboard, Payments, and Maintenance',
+      'Defined the Owner Dashboard as a cross-module aggregation layer, structuring information hierarchy to surface portfolio-level insights without duplicating source data',
+      'Translated product requirements into UML class and sequence diagrams, bridging product decisions with engineering implementation',
+      'Collaborated with engineering on data-model design, aligning database schema with product workflows on a Node.js/Firebase backend',
+      'Worked at the intersection of product, design, and engineering — translating ambiguous 0-to-1 problems into structured, buildable requirements'
+    ]
+  }
 ];
+
+function ExperienceModal({ exp, onClose }) {
+  const closeRef = React.useRef(null);
+  const panelRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const onKey = e => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    if (closeRef.current) closeRef.current.focus();
+
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  if (!exp) return null;
+
+  return (
+    <div
+      className="exp-modal-overlay"
+      onMouseDown={e => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={panelRef}
+        className="exp-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="exp-modal-title"
+      >
+        <button
+          ref={closeRef}
+          type="button"
+          className="exp-modal-close"
+          onClick={onClose}
+          aria-label="Close details"
+        >
+          ×
+        </button>
+
+        <div className="exp-modal-eyebrow">
+          <a
+            href={exp.companyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="exp-modal-company"
+          >
+            {exp.company}
+          </a>
+          <span className="exp-modal-dot">•</span>
+          <span>{exp.location}</span>
+        </div>
+
+        <h3 id="exp-modal-title" className="exp-modal-title">{exp.role}</h3>
+        <p className="exp-modal-duration">{exp.duration}</p>
+
+        <div className="exp-modal-rule" />
+
+        <div className="exp-modal-section">
+          <h4 className="exp-modal-label">Overview</h4>
+          <p className="exp-modal-overview">{exp.summary}</p>
+        </div>
+
+        <div className="exp-modal-section">
+          <h4 className="exp-modal-label">Scope / Tools</h4>
+          <div className="exp-modal-tags">
+            {exp.tags.map((tag, ti) => (
+              <span key={ti} className="exp-modal-tag">{tag}</span>
+            ))}
+          </div>
+        </div>
+
+        <div className="exp-modal-section">
+          <h4 className="exp-modal-label">Key Contributions</h4>
+          <ul className="exp-modal-points">
+            {exp.points.map((point, pi) => (
+              <li key={pi} className="exp-modal-point">
+                <span className="exp-modal-check" aria-hidden="true">✓</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {exp.highlights && exp.highlights.length > 0 && (
+          <div className="exp-modal-section">
+            <h4 className="exp-modal-label">Highlights</h4>
+            <div className="exp-modal-highlights">
+              {exp.highlights.map((h, hi) => (
+                <div key={hi} className="exp-modal-highlight">
+                  <div className="exp-modal-highlight-value">{h.value}</div>
+                  <div className="exp-modal-highlight-label">{h.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function Experience() {
   try {
     const experiences = EXPERIENCES;
 
     const N = experiences.length;
-    const segmentH = 300;
-    const bottomPad = 100;
-    const topPad = 80;
+    const segmentH = 230;
+    const bottomPad = 90;
+    const topPad = 70;
     const totalH = bottomPad + N * segmentH + topPad;
 
     const svgW = 1000;
@@ -50,6 +195,7 @@ function Experience() {
     const rightX = 650;
 
     const [hoveredIndex, setHoveredIndex] = React.useState(null);
+    const [activeIndex, setActiveIndex] = React.useState(null);
     const [rocketPose, setRocketPose] = React.useState({
       x: centerX,
       y: totalH - 30,
@@ -171,9 +317,11 @@ function Experience() {
       const path = pathRef.current;
       if (!path) return undefined;
 
-      const targetLen = hoveredIndex === null
+      const focusIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
+
+      const targetLen = focusIndex === null
         ? 0
-        : getLengthForTarget(path, milestones[hoveredIndex]);
+        : getLengthForTarget(path, milestones[focusIndex]);
 
       animateRocketTo(targetLen);
 
@@ -182,7 +330,7 @@ function Experience() {
           cancelAnimationFrame(rocketAnimRef.current);
         }
       };
-    }, [hoveredIndex, milestones, getLengthForTarget, animateRocketTo]);
+    }, [hoveredIndex, activeIndex, milestones, getLengthForTarget, animateRocketTo]);
 
     return (
       <section
@@ -254,7 +402,7 @@ function Experience() {
               />
 
               {milestones.map((m, i) => {
-                const isHov = hoveredIndex === i;
+                const isHov = hoveredIndex === i || activeIndex === i;
                 return (
                   <g key={i}>
                     <circle
@@ -342,8 +490,21 @@ function Experience() {
                   key={i}
                   className={`exp-arc-card ${hoveredIndex === i ? 'exp-arc-card-active' : ''}`}
                   style={cardStyle}
+                  role="button"
+                  tabIndex={0}
+                  aria-haspopup="dialog"
+                  aria-label={`${exp.role} at ${exp.company} — view details`}
                   onMouseEnter={() => setHoveredIndex(i)}
                   onMouseLeave={() => setHoveredIndex(null)}
+                  onFocus={() => setHoveredIndex(i)}
+                  onBlur={() => setHoveredIndex(null)}
+                  onClick={() => setActiveIndex(i)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveIndex(i);
+                    }
+                  }}
                 >
                   <div className="exp-arc-card-body">
                     <div className="exp-arc-card-top-row">
@@ -357,32 +518,44 @@ function Experience() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="exp-arc-company"
+                        onClick={e => e.stopPropagation()}
                       >
                         {exp.company}
                       </a>
                       <span className="exp-arc-location">• {exp.location}</span>
                     </div>
 
+                    <p className="exp-arc-summary">{exp.summary}</p>
+
                     <div className="exp-arc-tags">
-                      {exp.tags.map((tag, ti) => (
+                      {exp.tags.slice(0, 3).map((tag, ti) => (
                         <span key={ti} className="exp-arc-tag">{tag}</span>
                       ))}
+                      {exp.tags.length > 3 && (
+                        <span className="exp-arc-tag exp-arc-tag-more">
+                          +{exp.tags.length - 3}
+                        </span>
+                      )}
                     </div>
 
-                    <ul className="exp-arc-points">
-                      {exp.points.map((point, pi) => (
-                        <li key={pi} className="exp-arc-point">
-                          <span className="exp-arc-chevron" aria-hidden="true">›</span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="exp-arc-footer">
+                      <span className="exp-arc-cta">
+                        View details <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
                   </div>
                 </div>
               );
             })}
           </div>
         </div>
+
+        {activeIndex !== null && (
+          <ExperienceModal
+            exp={experiences[activeIndex]}
+            onClose={() => setActiveIndex(null)}
+          />
+        )}
       </section>
     );
   } catch (error) {

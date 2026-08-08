@@ -69,8 +69,8 @@ function App() {
           <Navigation />
           <Hero />
           <About />
-          <Education />
           <Experience />
+          <Education />
           <Projects />
           <Skills />
           <Contact />
