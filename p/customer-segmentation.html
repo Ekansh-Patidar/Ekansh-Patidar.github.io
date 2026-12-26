@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Segmentation case study | Ekansh Patidar</title>
+    <meta name="description" content="Case study: Ekansh Patidar diagnosed a retail pilot campaign&#x27;s 2,719 MU loss, segmented 2,054 customers with K-Means and built a logistic regression response model (ROC-AUC 0.89); targeting the top 18% gives an expected profit of 1,173 MU." />
+    <link rel="canonical" href="https://ekansh-patidar.github.io/p/customer-segmentation.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Ekansh Patidar" />
+    <meta property="og:title" content="Customer segmentation and campaign targeting for a retail campaign" />
+    <meta property="og:description" content="Case study: Ekansh Patidar diagnosed a retail pilot campaign&#x27;s 2,719 MU loss, segmented 2,054 customers with K-Means and built a logistic regression response model (ROC-AUC 0.89); targeting the top 18% gives an expected profit of 1,173 MU." />
+    <meta property="og:url" content="https://ekansh-patidar.github.io/p/customer-segmentation.html" />
+    <meta property="og:image" content="https://ekansh-patidar.github.io/assets/og-cover.png" />
+    <meta property="og:image:alt" content="Ekansh Patidar, Product and AI, M.Tech Product Design and Management, IIIT Hyderabad" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Customer segmentation and campaign targeting for a retail campaign" />
+    <meta name="twitter:description" content="Case study: Ekansh Patidar diagnosed a retail pilot campaign&#x27;s 2,719 MU loss, segmented 2,054 customers with K-Means and built a logistic regression response model (ROC-AUC 0.89); targeting the top 18% gives an expected profit of 1,173 MU." />
+    <meta name="twitter:image" content="https://ekansh-patidar.github.io/assets/og-cover.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="case-study.css" />
+  </head>
+  <body>
+    <header class="cs-header">
+      <div class="cs-header-inner">
+        <a class="cs-brand" href="../index.html">Ekansh Patidar</a>
+        <nav class="cs-nav" aria-label="Site">
+          <a href="../index.html#projects">Projects</a>
+          <a class="cs-nav-optional" href="../index.html#experience">Experience</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="cs-main">
+      <a class="cs-back" href="../index.html#projects">← All projects</a>
+      <p class="cs-eyebrow">Data &amp; Analytics · Case study</p>
+      <h1>Customer segmentation and campaign targeting for a retail campaign</h1>
+      <p class="cs-lede">Why a retail pilot campaign lost money, and how targeting the right customers could make the next one profitable.</p>
+
+      <ul class="cs-stats" aria-label="Key numbers">
+        <li><span class="cs-stat-value">−2,719 MU</span><span class="cs-stat-label">Pilot campaign result</span></li>
+        <li><span class="cs-stat-value">+1,173 MU</span><span class="cs-stat-label">Expected profit, top 18% targeted</span></li>
+        <li><span class="cs-stat-value">0.89</span><span class="cs-stat-label">ROC-AUC of the response model</span></li>
+        <li><span class="cs-stat-value">2,240</span><span class="cs-stat-label">Customer records cleaned</span></li>
+      </ul>
+
+      <section aria-labelledby="problem">
+        <h2 id="problem">Problem</h2>
+        <p>A retail pilot campaign lost money. Only <strong>15.2%</strong> of customers responded, against the <strong>27.3%</strong> needed to break even, so the pilot lost <strong>2,719 MU</strong> (monetary units). The question was whether better targeting could make the next campaign profitable.</p>
+      </section>
+
+      <section aria-labelledby="what-i-did">
+        <h2 id="what-i-did">What I did</h2>
+        <ul>
+          <li>Cleaned <strong>2,240 customer records</strong> in Power Query and pandas, removing <strong>182 duplicates</strong> and invalid values.</li>
+          <li>Diagnosed the loss: a 15.2% response rate against the 27.3% needed to break even, with even the most affluent segment falling short.</li>
+          <li>Segmented <strong>2,054 customers into 3 personas</strong> with K-Means: affluent, deal-seeking families, and budget-constrained.</li>
+          <li>Built a <strong>logistic regression response model</strong> (ROC-AUC 0.89).</li>
+          <li>Built a <strong>4-page Power BI dashboard</strong> with DAX measures for response rate, spend and campaign profit.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions I made, and why</h2>
+        <article class="cs-decision">
+          <h3>Diagnosed the loss before modelling anything</h3>
+          <p>Comparing the 15.2% response rate with the 27.3% break-even rate showed how big the gap was, and that even the most affluent segment fell short of break-even.</p>
+        </article>
+        <article class="cs-decision">
+          <h3>Moved from segments to individual response scores</h3>
+          <p>Since even the most affluent segment fell short of break-even, targeting by segment alone couldn't make the campaign pay. A logistic regression model (ROC-AUC 0.89) scores individual customers on how likely they are to respond.</p>
+        </article>
+        <article class="cs-decision">
+          <h3>Targeted only the top 18%</h3>
+          <p>Restricting the campaign to the top 18% of customers turns the pilot's 2,719 MU loss into an expected profit of 1,173 MU.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="result">
+        <h2 id="result">Result</h2>
+        <p class="cs-result">Targeting the top 18% turns a <strong>2,719 MU loss</strong> into an <strong>expected profit of 1,173 MU</strong>, backed by a response model with ROC-AUC 0.89 and a 4-page Power BI dashboard.</p>
+      </section>
+
+      <section aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="cs-chips">
+          <li>pandas</li>
+          <li>Power Query</li>
+          <li>K-Means</li>
+          <li>Logistic Regression</li>
+          <li>Power BI</li>
+          <li>DAX</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="links">
+        <h2 id="links">Links</h2>
+        <p class="cs-note">Code repository coming soon.<!-- TODO: add repo URL once pushed --></p>
+      </section>
+    </main>
+
+    <footer class="cs-footer">
+      <div class="cs-footer-inner">
+        <span>© 2026 Ekansh Patidar</span>
+        <span>
+          <a href="mailto:ekanshpatidar007@gmail.com">ekanshpatidar007@gmail.com</a> ·
+          <a href="https://www.linkedin.com/in/ekansh-patidar" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+          <a href="../index.html">Home</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

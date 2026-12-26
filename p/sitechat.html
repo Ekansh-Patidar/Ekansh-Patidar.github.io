@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sitechat case study | Ekansh Patidar</title>
+    <meta name="description" content="Case study: Sitechat, a multi-tenant RAG chat agent built and deployed solo by Ekansh Patidar. Recall 0.99 and MRR 0.86 on an 82-question evaluation; vector-only search chosen over hybrid search and reranking." />
+    <link rel="canonical" href="https://ekansh-patidar.github.io/p/sitechat.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Ekansh Patidar" />
+    <meta property="og:title" content="Sitechat: a multi-tenant RAG chat agent for websites" />
+    <meta property="og:description" content="Case study: Sitechat, a multi-tenant RAG chat agent built and deployed solo by Ekansh Patidar. Recall 0.99 and MRR 0.86 on an 82-question evaluation; vector-only search chosen over hybrid search and reranking." />
+    <meta property="og:url" content="https://ekansh-patidar.github.io/p/sitechat.html" />
+    <meta property="og:image" content="https://ekansh-patidar.github.io/assets/og-cover.png" />
+    <meta property="og:image:alt" content="Ekansh Patidar, Product and AI, M.Tech Product Design and Management, IIIT Hyderabad" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sitechat: a multi-tenant RAG chat agent for websites" />
+    <meta name="twitter:description" content="Case study: Sitechat, a multi-tenant RAG chat agent built and deployed solo by Ekansh Patidar. Recall 0.99 and MRR 0.86 on an 82-question evaluation; vector-only search chosen over hybrid search and reranking." />
+    <meta name="twitter:image" content="https://ekansh-patidar.github.io/assets/og-cover.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="case-study.css" />
+  </head>
+  <body>
+    <header class="cs-header">
+      <div class="cs-header-inner">
+        <a class="cs-brand" href="../index.html">Ekansh Patidar</a>
+        <nav class="cs-nav" aria-label="Site">
+          <a href="../index.html#projects">Projects</a>
+          <a class="cs-nav-optional" href="../index.html#experience">Experience</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="cs-main">
+      <a class="cs-back" href="../index.html#projects">← All projects</a>
+      <p class="cs-eyebrow">AI &amp; ML · Case study</p>
+      <h1>Sitechat: a multi-tenant RAG chat agent for websites</h1>
+      <p class="cs-lede">An embeddable chat agent that answers a website&#x27;s visitors from that business&#x27;s own documents, added with one script tag.</p>
+      <p class="cs-role">Built and deployed solo</p>
+
+      <ul class="cs-stats" aria-label="Key numbers">
+        <li><span class="cs-stat-value">0.99</span><span class="cs-stat-label">Recall on the evaluation set</span></li>
+        <li><span class="cs-stat-value">0.86</span><span class="cs-stat-label">MRR</span></li>
+        <li><span class="cs-stat-value">82</span><span class="cs-stat-label">Evaluation questions</span></li>
+        <li><span class="cs-stat-value">492</span><span class="cs-stat-label">pytest tests · 85.7% coverage</span></li>
+      </ul>
+
+      <section aria-labelledby="problem">
+        <h2 id="problem">Problem</h2>
+        <p>Visitors to a business's website ask questions that the business's own documents can answer. Sitechat lets any business add an assistant, with one script tag, that answers from those documents and hands the conversation to a person when a visitor asks for one.</p>
+      </section>
+
+      <section aria-labelledby="what-i-did">
+        <h2 id="what-i-did">What I did</h2>
+        <ul>
+          <li>Built a retrieval-augmented (RAG) chat agent that answers from each business's own documents, embeddable on any site with a single script tag.</li>
+          <li>Added an <strong>OpenAI tool-calling workflow</strong> that records visitor lead details and, when a visitor asks for a human, emails the business the visitor's questions with a drafted reply.</li>
+          <li>Built an <strong>82-question evaluation harness</strong> measuring recall and MRR, with an LLM-as-judge for answer quality.</li>
+          <li>Isolated tenants with per-tenant Pinecone namespaces and scoped Firestore data, and hardened the agent against <strong>prompt injection</strong>.</li>
+          <li>Deployed on GCP Cloud Run with Docker. Cloud Build deploys only when the <strong>492-test pytest suite</strong> passes (85.7% coverage).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions I made, and why</h2>
+        <article class="cs-decision">
+          <h3>Shipped vector-only search, not hybrid search or reranking</h3>
+          <p>Hybrid search and reranking are common upgrades for RAG retrieval, so I measured both on the 82-question harness. Both scored worse than vector-only search. I shipped the simpler version rather than add complexity the numbers didn't support.</p>
+        </article>
+        <article class="cs-decision">
+          <h3>Isolated every business at the data layer</h3>
+          <p>One deployment serves many businesses, so each one's documents live in their own Pinecone namespace and their Firestore data is scoped to them. The design keeps one business's content out of another's answers.</p>
+        </article>
+        <article class="cs-decision">
+          <h3>Built human handoff into the agent</h3>
+          <p>When a visitor asks for a person, the agent records their details and emails the business the visitor's questions with a drafted reply, so the business gets the context and a starting point for its answer.</p>
+        </article>
+        <article class="cs-decision">
+          <h3>Gated every deploy on the test suite</h3>
+          <p>Cloud Build deploys only when all 492 pytest tests pass, so a change can't reach the live widget without passing the suite.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="result">
+        <h2 id="result">Result</h2>
+        <p class="cs-result">Recall <strong>0.99</strong> and MRR <strong>0.86</strong> on the 82-question evaluation. Live on GCP Cloud Run, with every deploy gated on 492 passing tests at 85.7% coverage.</p>
+      </section>
+
+      <section aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="cs-chips">
+          <li>Python</li>
+          <li>FastAPI</li>
+          <li>OpenAI API</li>
+          <li>Pinecone</li>
+          <li>Firestore</li>
+          <li>GCP Cloud Run</li>
+          <li>Docker</li>
+          <li>pytest</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="links">
+        <h2 id="links">Links</h2>
+        <div class="cs-links">
+          <a class="cs-link cs-link-primary" href="https://sitechat-api-h2wewtohra-uc.a.run.app/widget/test-page.html" target="_blank" rel="noopener noreferrer">
+            <span><span class="cs-link-title">Live demo</span><span class="cs-link-sub">Open the demo, then click the chat bubble (bottom-right) and ask a question. The page itself is placeholder text.</span></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="cs-link" href="https://github.com/Ekansh-Patidar/Sitechat" target="_blank" rel="noopener noreferrer">
+            <span><span class="cs-link-title">Code on GitHub</span><span class="cs-link-sub">github.com/Ekansh-Patidar/Sitechat</span></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cs-footer">
+      <div class="cs-footer-inner">
+        <span>© 2026 Ekansh Patidar</span>
+        <span>
+          <a href="mailto:ekanshpatidar007@gmail.com">ekanshpatidar007@gmail.com</a> ·
+          <a href="https://www.linkedin.com/in/ekansh-patidar" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+          <a href="../index.html">Home</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

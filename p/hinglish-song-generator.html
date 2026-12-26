@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hinglish Song Generator case study | Ekansh Patidar</title>
+    <meta name="description" content="Case study: Ekansh Patidar fine-tuned Mistral 7B Instruct with QLoRA on a 5,952-example Hinglish lyrics dataset on a single Kaggle T4. 0.61 validation loss, 69% smaller GGUF build, 250+ downloads." />
+    <link rel="canonical" href="https://ekansh-patidar.github.io/p/hinglish-song-generator.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Ekansh Patidar" />
+    <meta property="og:title" content="Hinglish Song Generator: fine-tuning Mistral 7B with QLoRA" />
+    <meta property="og:description" content="Case study: Ekansh Patidar fine-tuned Mistral 7B Instruct with QLoRA on a 5,952-example Hinglish lyrics dataset on a single Kaggle T4. 0.61 validation loss, 69% smaller GGUF build, 250+ downloads." />
+    <meta property="og:url" content="https://ekansh-patidar.github.io/p/hinglish-song-generator.html" />
+    <meta property="og:image" content="https://ekansh-patidar.github.io/assets/og-cover.png" />
+    <meta property="og:image:alt" content="Ekansh Patidar, Product and AI, M.Tech Product Design and Management, IIIT Hyderabad" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hinglish Song Generator: fine-tuning Mistral 7B with QLoRA" />
+    <meta name="twitter:description" content="Case study: Ekansh Patidar fine-tuned Mistral 7B Instruct with QLoRA on a 5,952-example Hinglish lyrics dataset on a single Kaggle T4. 0.61 validation loss, 69% smaller GGUF build, 250+ downloads." />
+    <meta name="twitter:image" content="https://ekansh-patidar.github.io/assets/og-cover.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="case-study.css" />
+  </head>
+  <body>
+    <header class="cs-header">
+      <div class="cs-header-inner">
+        <a class="cs-brand" href="../index.html">Ekansh Patidar</a>
+        <nav class="cs-nav" aria-label="Site">
+          <a href="../index.html#projects">Projects</a>
+          <a class="cs-nav-optional" href="../index.html#experience">Experience</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="cs-main">
+      <a class="cs-back" href="../index.html#projects">← All projects</a>
+      <p class="cs-eyebrow">AI &amp; ML · Case study</p>
+      <h1>Hinglish Song Generator: fine-tuning Mistral 7B with QLoRA</h1>
+      <p class="cs-lede">Mistral 7B Instruct, fine-tuned with QLoRA on a custom Hinglish lyrics dataset, on a single Kaggle T4.</p>
+
+      <ul class="cs-stats" aria-label="Key numbers">
+        <li><span class="cs-stat-value">0.61</span><span class="cs-stat-label">Validation loss</span></li>
+        <li><span class="cs-stat-value">69%</span><span class="cs-stat-label">Smaller GGUF build (14.5 → 4.5 GB)</span></li>
+        <li><span class="cs-stat-value">250+</span><span class="cs-stat-label">Downloads</span></li>
+        <li><span class="cs-stat-value">5,952</span><span class="cs-stat-label">Custom training examples</span></li>
+      </ul>
+
+      <section aria-labelledby="problem">
+        <h2 id="problem">Problem</h2>
+        <p>Could an open 7B model learn to write Hinglish song lyrics when fine-tuned on a single Kaggle T4 GPU, and end up small enough for other people to download and run?</p>
+      </section>
+
+      <section aria-labelledby="what-i-did">
+        <h2 id="what-i-did">What I did</h2>
+        <ul>
+          <li>Built a custom <strong>5,952-example</strong> Hinglish lyrics dataset, plus <strong>1,000 synthetic examples</strong> prompted from Gemini.</li>
+          <li>Fine-tuned <strong>Mistral 7B Instruct</strong> with <strong>QLoRA</strong> (4-bit NF4, LoRA rank 16) using PEFT, TRL and bitsandbytes, reaching <strong>0.61 validation loss</strong> on a single Kaggle T4.</li>
+          <li>Published a merged model and a <strong>GGUF Q4_K_M</strong> build made with llama.cpp: 14.5 GB down to 4.5 GB.</li>
+          <li>Deployed a Gradio demo on Hugging Face <strong>ZeroGPU</strong>.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Decisions I made, and why</h2>
+        <article class="cs-decision">
+          <h3>Fine-tuned with QLoRA rather than full fine-tuning</h3>
+          <p>Loading the base model in 4-bit NF4 and training rank-16 LoRA adapters made it possible to fine-tune a 7B model on a single Kaggle T4.</p>
+        </article>
+        <article class="cs-decision">
+          <h3>Added synthetic examples to the custom dataset</h3>
+          <p>I added 1,000 examples prompted from Gemini alongside the 5,952 custom examples.<!-- [ADD] why: what the synthetic examples covered that the custom set did not --></p>
+        </article>
+        <article class="cs-decision">
+          <h3>Shipped a quantised GGUF build alongside the merged model</h3>
+          <p>Q4_K_M quantisation cut the model from 14.5 GB to 4.5 GB (69% smaller), small enough to run locally with llama.cpp.</p>
+        </article>
+        <article class="cs-decision">
+          <h3>Hosted the demo on Hugging Face ZeroGPU</h3>
+          <p>Anyone can try the model in the browser through Gradio, without setting up a GPU.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="result">
+        <h2 id="result">Result</h2>
+        <p class="cs-result"><strong>0.61</strong> validation loss, a GGUF build <strong>69% smaller</strong> than the merged model, and <strong>250+ downloads</strong> on Hugging Face.</p>
+      </section>
+
+      <section aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="cs-chips">
+          <li>Mistral 7B</li>
+          <li>QLoRA</li>
+          <li>PEFT</li>
+          <li>TRL</li>
+          <li>bitsandbytes</li>
+          <li>llama.cpp</li>
+          <li>Gradio</li>
+          <li>Gemini API</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="links">
+        <h2 id="links">Links</h2>
+        <div class="cs-links">
+          <a class="cs-link cs-link-primary" href="https://huggingface.co/spaces/Ekansh16/hinglish-song-generator-gpu" target="_blank" rel="noopener noreferrer">
+            <span><span class="cs-link-title">Try the demo</span><span class="cs-link-sub">Hugging Face Space</span></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="cs-link" href="https://huggingface.co/Ekansh16/hinglish-song-generator-merged" target="_blank" rel="noopener noreferrer">
+            <span><span class="cs-link-title">Model on Hugging Face</span><span class="cs-link-sub">Ekansh16/hinglish-song-generator-merged</span></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cs-footer">
+      <div class="cs-footer-inner">
+        <span>© 2026 Ekansh Patidar</span>
+        <span>
+          <a href="mailto:ekanshpatidar007@gmail.com">ekanshpatidar007@gmail.com</a> ·
+          <a href="https://www.linkedin.com/in/ekansh-patidar" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+          <a href="../index.html">Home</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

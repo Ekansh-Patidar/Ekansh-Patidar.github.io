@@ -1,0 +1,368 @@
+/* Shared styles for the static case-study pages in /p/.
+   Plain CSS on purpose: these pages must render without JavaScript. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #000000;
+  --card: rgba(255, 255, 255, 0.04);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --faint: rgba(255, 255, 255, 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 85% -10%, rgba(255, 255, 255, 0.07), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Header / footer */
+.cs-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cs-header-inner,
+.cs-main,
+.cs-footer-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.cs-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.cs-brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cs-nav {
+  display: flex;
+  gap: 1.4rem;
+}
+
+.cs-nav a {
+  color: var(--faint);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.cs-nav a:hover {
+  color: var(--text);
+}
+
+.cs-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 5rem;
+}
+
+.cs-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  color: var(--faint);
+  font-size: 0.9rem;
+}
+
+.cs-footer-inner a {
+  color: var(--muted);
+}
+
+/* Main */
+.cs-main {
+  padding-top: 2.5rem;
+}
+
+.cs-back {
+  display: inline-block;
+  color: var(--faint);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.cs-back:hover {
+  color: var(--text);
+}
+
+.cs-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+.cs-lede {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+
+.cs-role {
+  display: inline-block;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  margin: -1rem 0 2rem;
+}
+
+/* Stat strip */
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-stats li {
+  padding: 1rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.cs-stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cs-stat-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--faint);
+  margin-top: 0.2rem;
+}
+
+/* Sections */
+section {
+  margin-bottom: 3rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+section p {
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+section ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+section li {
+  margin-bottom: 0.55rem;
+}
+
+strong {
+  color: var(--text);
+}
+
+/* Decisions */
+.cs-decision {
+  padding: 1.2rem 1.3rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid #ffffff;
+  border-radius: 0 14px 14px 0;
+  margin-bottom: 1rem;
+}
+
+.cs-decision h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.4rem;
+}
+
+.cs-decision p {
+  margin: 0;
+}
+
+/* Result */
+.cs-result {
+  font-size: 1.1rem;
+  color: var(--text) !important;
+  padding: 1.1rem 1.3rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+}
+
+/* Stack chips */
+.cs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0 !important;
+}
+
+.cs-chips li {
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Links */
+.cs-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cs-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.cs-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cs-link-primary {
+  background: #ffffff;
+  color: #000000;
+}
+
+.cs-link-primary:hover {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.cs-link-title {
+  font-weight: 600;
+}
+
+.cs-link-sub {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.75;
+  font-weight: 400;
+}
+
+.cs-note {
+  color: var(--faint);
+  font-style: italic;
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 16px;
+  }
+  .cs-nav {
+    gap: 1rem;
+  }
+  .cs-nav a {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .cs-nav-optional {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  .cs-header,
+  .cs-footer,
+  .cs-back {
+    display: none;
+  }
+  .cs-stats li,
+  .cs-decision,
+  .cs-result,
+  .cs-link {
+    background: none;
+    border-color: #999999;
+    color: #000000;
+  }
+  section p,
+  section ul,
+  .cs-lede,
+  .cs-stat-label {
+    color: #222222;
+  }
+}

@@ -11,20 +11,18 @@
 
   const STAGGER_OFFSETS = [-28, 18, -14, 32, -22, 12, -18, 26];
 
-  const HOVER_MESSAGES = [
-    "Thanks for viewing!",
-    "Please check this one also!",
-    "Have a look at this!",
-    "This one's worth a click!",
-    "Don't miss this one!",
-  ];
+  // Hover line under each card: says what the click leads to.
+  function hoverMessage(proj) {
+    if (proj.slug) return "Case study inside";
+    if (proj.links.length) return proj.links[0].type === "doc" ? "Full write-up inside" : "Code and details inside";
+    return "Repo coming soon";
+  }
 
-  const CAT_META = {
-    "case-studies": { emoji: "", label: "Case Studies" },
-    "design-research": { emoji: "", label: "Product & Research" },
-    "engineering": { emoji: "", label: "Technical" },
-    "ai-ml": { emoji: "", label: "AI & ML" },
-  };
+  // Category labels come from projects-data.js so there is one list of keys.
+  const CAT_META = {};
+  (window.PROJECT_CATEGORIES || []).forEach((c) => {
+    CAT_META[c.id] = { label: c.label };
+  });
 
   /* ── SVG face parts ── */
   function eyesSVG(hover) {
@@ -134,6 +132,13 @@
         if (this.modalHint) this.modalHint.style.display = "";
       }
 
+      // Name the dialog after the category for screen readers
+      if (this.modal) {
+        this.modal.setAttribute("role", "dialog");
+        this.modal.setAttribute("aria-modal", "true");
+        this.modal.setAttribute("aria-label", `${(CAT_META[categoryId] || {}).label || "Projects"} projects`);
+      }
+
       // Show modal
       if (this.backdrop) {
         this.backdrop.classList.add("open");
@@ -153,11 +158,19 @@
       const stagger = isMobile()
         ? 0
         : STAGGER_OFFSETS[index % STAGGER_OFFSETS.length];
-      const msg = HOVER_MESSAGES[index % HOVER_MESSAGES.length];
-      const tags = proj.tags
+      const msg = hoverMessage(proj);
+      const tags = proj.stack
         .slice(0, 5)
         .map((t) => `<span class="project-emoji-tag">${t}</span>`)
         .join("");
+      const href = window.projectPrimaryHref ? window.projectPrimaryHref(proj) : null;
+      const external = href && !proj.slug;
+      const link = href
+        ? `<a class="project-emoji-link" href="${href}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}
+               aria-label="${proj.slug ? "Read the case study" : "Open"}: ${proj.title}" onclick="event.stopPropagation()">
+              <span class="icon-${proj.slug ? "arrow-right" : "external-link"}" aria-hidden="true"></span>
+            </a>`
+        : "";
 
       return `
         <article class="project-emoji" data-id="${proj.id}"
@@ -166,14 +179,12 @@
             <h4 class="project-emoji-title">${proj.title}</h4>
             <div class="project-emoji-face-default">${eyesSVG(false)}</div>
             <div class="project-emoji-face-hover" hidden>${eyesSVG(true)}</div>
-            <p class="project-emoji-about">${proj.description}</p>
+            <p class="project-emoji-about">${proj.oneLiner}</p>
+            <p class="project-emoji-outcome"><strong>Outcome:</strong> ${proj.outcome}</p>
             <div class="project-emoji-lips-default">${lipsSVG(false)}</div>
             <div class="project-emoji-lips-hover" hidden>${lipsSVG(true)}</div>
             <div class="project-emoji-tags">${tags}</div>
-            <a class="project-emoji-link" href="${proj.link}" target="_blank" rel="noopener noreferrer"
-               aria-label="Open ${proj.title}" onclick="event.stopPropagation()">
-              <span class="icon-external-link"></span>
-            </a>
+            ${link}
           </div>
           <p class="project-emoji-message">${msg}</p>
         </article>`;
