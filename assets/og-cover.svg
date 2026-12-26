@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Source for assets/og-cover.png (1200x630 link-preview image). See README for export. -->
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A2BE2"/>
+      <stop offset="50%" stop-color="#FF8C00"/>
+      <stop offset="100%" stop-color="#FF1493"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#000"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- stars -->
+  <g fill="#fff">
+    <circle cx="90" cy="70" r="1.4" opacity="0.7"/><circle cx="240" cy="540" r="1.2" opacity="0.5"/>
+    <circle cx="420" cy="40" r="1" opacity="0.6"/><circle cx="610" cy="590" r="1.4" opacity="0.5"/>
+    <circle cx="700" cy="90" r="1.1" opacity="0.6"/><circle cx="1130" cy="60" r="1.5" opacity="0.7"/>
+    <circle cx="1160" cy="560" r="1.2" opacity="0.6"/><circle cx="980" cy="600" r="1" opacity="0.5"/>
+    <circle cx="560" cy="300" r="0.9" opacity="0.4"/><circle cx="1060" cy="250" r="1" opacity="0.5"/>
+    <circle cx="40" cy="380" r="1.1" opacity="0.5"/><circle cx="820" cy="40" r="1" opacity="0.5"/>
+  </g>
+
+  <!-- orbital rings, right side -->
+  <g transform="translate(1010 270) rotate(-18)">
+    <ellipse rx="260" ry="96" fill="none" stroke="url(#orbit)" stroke-width="1.6" opacity="0.55"/>
+    <ellipse rx="220" ry="78" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.28"/>
+    <ellipse rx="140" ry="48" fill="none" stroke="#fff" stroke-width="1" opacity="0.18"/>
+    <circle cx="260" cy="0" r="7" fill="#fff"/>
+    <circle cx="-150" cy="-63" r="4" fill="#fff" opacity="0.8"/>
+  </g>
+  <circle cx="1010" cy="270" r="46" fill="#111" stroke="#fff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="1010" cy="270" r="46" fill="url(#glow)"/>
+
+  <!-- text -->
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif" fill="#fff">
+    <text x="80" y="150" font-size="22" font-weight="600" letter-spacing="4" opacity="0.6">PORTFOLIO</text>
+    <text x="80" y="235" font-size="76" font-weight="700" letter-spacing="-2">Ekansh Patidar</text>
+    <text x="80" y="305" font-size="40" font-weight="600">Product &amp; AI</text>
+    <text x="80" y="360" font-size="30" font-weight="400" fill-opacity="0.75">I write the PRD and build the AI.</text>
+
+    <rect x="80" y="405" width="560" height="1" fill="#fff" opacity="0.2"/>
+    <text x="80" y="450" font-size="24" font-weight="500" fill-opacity="0.85">M.Tech, Product Design and Management · IIIT Hyderabad</text>
+    <text x="80" y="490" font-size="22" font-weight="400" fill-opacity="0.65">Open to internships and full-time roles from Jan 2027</text>
+    <text x="80" y="565" font-size="22" font-weight="600" fill-opacity="0.9">ekansh-patidar.github.io</text>
+  </g>
+</svg>

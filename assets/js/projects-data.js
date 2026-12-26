@@ -34,8 +34,8 @@ const PROJECTS_DATA = {
       title: "EventAssist: Campus Event Entry Redesign",
       oneLiner:
         "Redesigned entry for IIIT Hyderabad's annual campus event, from 18 user interviews to a QR-based, self-hosted entry system.",
-      role: null, // [ADD] solo or team?
-      timeframe: null, // [ADD]
+      role: null,
+      timeframe: null,
       stack: ["User Interviews", "Affinity Mapping", "Personas", "Journey Mapping", "Kano Model"],
       outcome:
         "Adopted and implemented at the 2026 event, replacing third-party ticketing.",
@@ -50,10 +50,10 @@ const PROJECTS_DATA = {
       title: "YatraSaheli: Safety App for Solo Women Travellers",
       oneLiner:
         "End-to-end UX for a safety app for solo women travellers: literature synthesis, user interviews, personas, information architecture and task flows.",
-      role: null, // [ADD]
-      timeframe: null, // [ADD]
+      role: null,
+      timeframe: null,
       stack: ["Literature Review", "User Interviews", "Personas", "Information Architecture", "Task Flows", "Hi-Fi Prototyping"],
-      outcome: "Delivered a hi-fi interactive prototype grounded in interviews and personas.", // [ADD] stronger result if any
+      outcome: "Delivered a hi-fi interactive prototype grounded in interviews and personas.",
       links: [
         { label: "Case study (PDF)", url: "https://drive.google.com/file/d/1rUcoIg76GfnvCyzqr8U6rwqn4H5qGU6L/view", type: "doc" },
       ],
@@ -65,10 +65,10 @@ const PROJECTS_DATA = {
       title: "Walking in Indian Cities: Pedestrian UX Research",
       oneLiner:
         "Mixed-method research on footpaths, crossings and vehicle-centric street design in Indian cities.",
-      role: null, // [ADD]
-      timeframe: null, // [ADD]
+      role: null,
+      timeframe: null,
       stack: ["Field Observation", "Photo Documentation", "Survey", "Likert-Scale Evaluation", "Mixed-Method Analysis"],
-      outcome: "Documented pedestrian pain points with field evidence and a Likert-scale survey.", // [ADD] stronger result if any
+      outcome: "Documented pedestrian pain points with field evidence and a Likert-scale survey.",
       links: [
         { label: "Case study (PDF)", url: "https://drive.google.com/file/d/1RorkDRDt1HYrFSKzdg5QF0SYnI4VneWL/view", type: "doc" },
       ],
@@ -81,7 +81,7 @@ const PROJECTS_DATA = {
       oneLiner:
         "How Canva reached product-market fit by closing the gap between complex professional tools and overly basic alternatives.",
       role: null,
-      timeframe: null, // [ADD]
+      timeframe: null,
       stack: ["PMF Pyramid", "Value Proposition Mapping", "Growth Metrics", "Market Segmentation", "Freemium Model"],
       outcome: "A teardown that explains Canva's fit through its value proposition, segments and growth metrics.",
       links: [
@@ -96,7 +96,7 @@ const PROJECTS_DATA = {
       oneLiner:
         "Canva's shift from a beginner-friendly design tool to a professional creative ecosystem: GTM, market sizing and risk assessment.",
       role: null,
-      timeframe: null, // [ADD]
+      timeframe: null,
       stack: ["Product Teardown", "TAM/SAM/SOM", "User Segmentation", "GTM Strategy", "Risk Assessment"],
       outcome: "A strategy brief covering market sizing, go-to-market and risks for Canva's shift toward professional users.",
       links: [
@@ -114,7 +114,7 @@ const PROJECTS_DATA = {
       oneLiner:
         "An embeddable chat agent that answers website visitors from each business's own documents, added with one script tag.",
       role: "Built and deployed solo",
-      timeframe: null, // [ADD]
+      timeframe: null,
       stack: ["Python", "FastAPI", "OpenAI API", "Pinecone", "Firestore", "GCP Cloud Run", "Docker", "pytest"],
       outcome:
         "Recall 0.99 and MRR 0.86 on an 82-question evaluation; deploys gated on 492 tests (85.7% coverage).",
@@ -134,8 +134,8 @@ const PROJECTS_DATA = {
       title: "Hinglish Song Generator: Fine-tuned Mistral 7B",
       oneLiner:
         "Fine-tuned Mistral 7B Instruct with QLoRA on a custom 5,952-example lyrics dataset, on a single Kaggle T4.",
-      role: null, // [ADD]
-      timeframe: null, // [ADD]
+      role: null,
+      timeframe: null,
       stack: ["Mistral 7B", "QLoRA", "PEFT", "TRL", "bitsandbytes", "llama.cpp", "Gradio", "Gemini API"],
       outcome: "250+ downloads on Hugging Face; GGUF build 69% smaller (14.5 GB to 4.5 GB).",
       links: [
@@ -151,7 +151,7 @@ const PROJECTS_DATA = {
       oneLiner:
         "Indian currency classification in PyTorch: a baseline CNN and a mobile-friendly CNN using depthwise separable convolutions.",
       role: null,
-      timeframe: null, // [ADD]
+      timeframe: null,
       stack: ["PyTorch", "CNN", "torchvision", "Grad-CAM", "Data Augmentation"],
       outcome:
         "A mobile-friendly classifier made more robust with data augmentation, its behaviour explained with Grad-CAM and a confusion matrix.",
@@ -169,8 +169,8 @@ const PROJECTS_DATA = {
       title: "Customer Segmentation & Campaign Targeting",
       oneLiner:
         "Diagnosed why a retail pilot campaign lost money, then segmented customers and built a response model to target the right ones.",
-      role: null, // [ADD]
-      timeframe: null, // [ADD]
+      role: null,
+      timeframe: null,
       stack: ["pandas", "Power Query", "K-Means", "Logistic Regression", "Power BI", "DAX"],
       outcome:
         "Targeting the top 18% turns a 2,719 MU loss into an expected profit of 1,173 MU (ROC-AUC 0.89).",
@@ -183,8 +183,8 @@ const PROJECTS_DATA = {
       title: "Movie Recommendation with Association Rules",
       oneLiner:
         "FP-Growth implemented from scratch on MovieLens: 100,836 ratings turned into baskets of liked movies for 608 users.",
-      role: null, // [ADD]
-      timeframe: null, // [ADD]
+      role: null,
+      timeframe: null,
       stack: ["Python", "FP-Growth", "Apriori", "Association Rule Mining", "MovieLens"],
       outcome:
         "Beat a most-popular baseline on held-out users (precision@10: 0.214 vs 0.175); up to 5.3× faster than Apriori.",
@@ -201,7 +201,7 @@ const PROJECTS_DATA = {
       oneLiner:
         "Co-built a two-sided platform connecting small brands with micro-influencers, a segment existing platforms exclude through follower minimums.",
       role: "Co-built with a team; I owned the non-functional test suite",
-      timeframe: null, // [ADD]
+      timeframe: null,
       stack: ["Java", "Spring Boot", "React", "MySQL/TiDB", "Docker", "GCP Cloud Run", "JUnit 5"],
       outcome:
         "My 18-test NFR suite (performance, security) surfaced fixes that cut SQL queries per request from 1,027 to 7.",
@@ -218,7 +218,7 @@ const PROJECTS_DATA = {
       oneLiner:
         "Full-stack MERN lending platform with Razorpay payments, a scoring system, penalties and real-time dashboards.",
       role: null,
-      timeframe: null, // [ADD]
+      timeframe: null,
       stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Razorpay"],
       outcome: "A working lending platform with payments, scoring and real-time dashboards.",
       links: [
@@ -233,7 +233,7 @@ const PROJECTS_DATA = {
       oneLiner:
         "Student-teacher Q&A platform with role-based access, file uploads and real-time classroom collaboration.",
       role: null,
-      timeframe: null, // [ADD]
+      timeframe: null,
       stack: ["React (TS)", "Tailwind", "Node.js", "Express.js", "MongoDB", "Passport.js"],
       outcome: "A working Q&A platform with role-based access and real-time classroom collaboration.",
       links: [
