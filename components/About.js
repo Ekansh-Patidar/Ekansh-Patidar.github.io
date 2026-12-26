@@ -138,13 +138,13 @@ function About() {
                         {/* ── Text content ── */}
                         <div className="planet-text-content">
                             <p className="planet-paragraph">
-                                I'm currently pursuing an M.Tech in Product Design & Management at IIIT Hyderabad, where I'm learning how products are discovered, shaped, and scaled through a combination of user understanding, business thinking, and technology.
+                                I'm currently pursuing an M.Tech in Product Design and Management at IIIT Hyderabad, where I'm learning how products are discovered, shaped, and scaled through a combination of user understanding, business thinking, and technology.
                             </p>
                             <p className="planet-paragraph">
-                                Coming from a software engineering background, I've always enjoyed solving problems and building solutions. Over time, my curiosity expanded beyond implementation to understanding why products are built, how decisions are made, and what creates meaningful value for users.
+                                Coming from a computer science background, I've always enjoyed solving problems and building things myself. Over time, my curiosity expanded beyond implementation to understanding why products are built, how decisions are made, and what creates meaningful value for the people who use them.
                             </p>
                             <p className="planet-paragraph">
-                                Today, I'm particularly interested in product strategy, AI-driven products, and the intersection of user needs, business objectives, and technical possibilities. I'm exploring internships and early-career opportunities across APM, Product Management, AI Product Management, Technical Product Management, and Product Analyst roles as I continue building my foundation in product.
+                                Today I'm most drawn to product strategy and AI-driven products, where user needs, business goals and what the technology can actually do meet. I'm open to internships and full-time roles across Product Management, APM, Product Analyst, Technical PM and AI PM from January 2027 onwards.
                             </p>
                         </div>
 

@@ -74,6 +74,7 @@ function App() {
           <Projects />
           <Skills />
           <Achievements />
+          <LookingFor />
           <Contact />
           <Footer />
         </div>

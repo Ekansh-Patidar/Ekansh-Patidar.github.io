@@ -2028,6 +2028,32 @@
           letter-spacing: 0.02em;
         }
 
+        .hero-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.6rem;
+          margin-bottom: 0.9rem;
+        }
+        .hero-chips .hero-badge {
+          margin-bottom: 0;
+        }
+        .hero-availability {
+          display: flex;
+          align-items: center;
+          gap: 0.55rem;
+          font-size: 0.9rem;
+          color: var(--text-primary);
+          margin-bottom: 1.75rem;
+        }
+        .hero-availability-dot {
+          width: 8px;
+          height: 8px;
+          flex-shrink: 0;
+          border-radius: 999px;
+          background: #4ade80;
+          box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
+        }
+
         .scattered-planet img {
           filter: grayscale(0.5) brightness(1.05) !important;
         }
@@ -2270,9 +2296,11 @@
 
           line-height: 1.2;
 
-          max-width: 82px;
+          max-width: 96px;
 
-          word-break: break-word;
+          /* break between words only; long single words stay whole */
+          word-break: normal;
+          overflow-wrap: normal;
         }
 
         /* Mobile */
@@ -2324,6 +2352,69 @@
           margin-bottom: 2.2rem;
         }
 
+        /* ── What I'm looking for ── */
+        .looking-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1rem;
+        }
+        .looking-card {
+          padding: 1.4rem;
+          background: rgba(8, 8, 8, 0.85);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 16px;
+          backdrop-filter: blur(8px);
+        }
+        .looking-label {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.72rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: rgba(255, 255, 255, 0.55);
+          margin-bottom: 1rem;
+        }
+        .looking-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+        .looking-chip {
+          padding: 0.35rem 0.8rem;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 999px;
+          font-size: 0.85rem;
+          color: rgba(255, 255, 255, 0.85);
+          background: rgba(255, 255, 255, 0.04);
+        }
+        .looking-timeline li {
+          display: flex;
+          flex-direction: column;
+          gap: 0.15rem;
+          padding-left: 0.9rem;
+          border-left: 2px solid rgba(255, 255, 255, 0.2);
+          margin-bottom: 1rem;
+        }
+        .looking-timeline li:last-child {
+          margin-bottom: 0;
+        }
+        .looking-when {
+          font-size: 1.05rem;
+          font-weight: 700;
+          color: #ffffff;
+        }
+        .looking-what {
+          font-size: 0.9rem;
+          color: rgba(255, 255, 255, 0.65);
+        }
+        @media (max-width: 900px) {
+          .looking-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
         /* 6-column grid so we can center rows of 3 and rows of 2 */
         .contact-grid {
           display: grid;
@@ -2347,11 +2438,11 @@
           cursor: pointer;
         }
 
-        /* 4th card starts at column 2 (centres the pair in a 6-col grid) */
-        .contact-card:nth-child(4) {
+        /* 8 cards: rows of 3, 3, then the final pair centred in the 6-col grid */
+        .contact-card:nth-child(7) {
           grid-column: 2 / 4;
         }
-        .contact-card:nth-child(5) {
+        .contact-card:nth-child(8) {
           grid-column: 4 / 6;
         }
 
@@ -2424,10 +2515,8 @@
           .contact-card {
             grid-column: span 1;
           }
-          .contact-card:nth-child(4) {
-            grid-column: span 1;
-          }
-          .contact-card:nth-child(5) {
+          .contact-card:nth-child(7),
+          .contact-card:nth-child(8) {
             grid-column: span 1;
           }
         }
@@ -2437,8 +2526,8 @@
             grid-template-columns: 1fr;
           }
           .contact-card,
-          .contact-card:nth-child(4),
-          .contact-card:nth-child(5) {
+          .contact-card:nth-child(7),
+          .contact-card:nth-child(8) {
             grid-column: span 1;
           }
         }
@@ -3016,6 +3105,7 @@
     <script type="text/babel" src="components/Projects.js"></script>
     <script type="text/babel" src="components/Skills.js"></script>
     <script type="text/babel" src="components/Achievements.js"></script>
+    <script type="text/babel" src="components/LookingFor.js"></script>
     <script type="text/babel" src="components/Contact.js"></script>
     <script type="text/babel" src="components/Footer.js"></script>
     <script type="text/babel" src="app.js"></script>

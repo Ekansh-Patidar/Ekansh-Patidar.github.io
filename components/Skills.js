@@ -1,61 +1,92 @@
 function Skills() {
   try {
+    // Source of truth: resume fact sheet. `svg` = file in assets/icons/,
+    // `glyph` = text symbol, neither = plain dot placeholder.
     const categories = [
-  {
-    id: "product",
-    label: "Product & Technology",
-    icon: "✦",
-    skills: [
-      { name: "Product Thinking", icon: "product-thinking" },
-      { name: "User Research", icon: "user-research" },
-      { name: "User Stories", icon: "user-stories" },
-      { name: "PRDs", icon: "prd" },
-      { name: "Requirement Gathering", icon: "requirements" },
-      { name: "Journey Mapping", icon: "journey-mapping" },
-      { name: "Personas", icon: "personas" },
-      { name: "Market Research", icon: "market-research" },
-      { name: "Competitor Analysis", icon: "competitor-analysis" },
-      { name: "Prioritization", icon: "prioritization" },
-      { name: "Stakeholder Management", icon: "stakeholder" },
-      { name: "Cross-functional Collaboration", icon: "collaboration" }
-    ]
-  },
-
-  {
-    id: "tools",
-    label: "AI & Tools",
-    icon: "⌬",
-    skills: [
-      { name: "Figma", icon: "figma.svg" },
-      { name: "Tableau", icon: "tableau.svg" },
-      { name: "Postman", icon: "postman.svg" },
-      { name: "Cursor", icon: "cursor.svg" },
-      { name: "Git/Github", icon: "github.svg" },
-      { name: "Lovable", icon: "lovable.svg" },
-      { name: "LLM APIs", icon: null },
-      { name: "Generative AI", icon: null }
-    ]
-  },
-
-  {
-    id: "development",
-    label: "Development",
-    icon: "⌘",
-    skills: [
-      { name: "JavaScript", icon: "javascript.svg" },
-      { name: "React", icon: "react.svg" },
-      { name: "Node.js", icon: "nodedotjs.svg" },
-      { name: "Express.js", icon: "express.svg" },
-      { name: "MongoDB", icon: "mongodb.svg" },
-      { name: "HTML5", icon: "html5.svg" },
-      { name: "CSS3", icon: "css.svg" },
-
-      { name: "Python", icon: null },
-      { name: "SQL", icon: null },
-      { name: "REST APIs", icon: null }
-    ]
-  }
-];
+      {
+        id: "product",
+        label: "Product",
+        icon: "✦",
+        skills: [
+          { name: "Product Discovery", glyph: "◈" },
+          { name: "User Research", glyph: "⌕" },
+          { name: "PRDs", glyph: "▤" },
+          { name: "User Stories & Acceptance Criteria", glyph: "☰" },
+          { name: "Requirement Gathering", glyph: "◫" },
+          { name: "Competitive Analysis", glyph: "◎" },
+          { name: "Customer Segmentation", glyph: "◔" },
+          { name: "MVP Scoping", glyph: "◇" },
+          { name: "Prioritisation", glyph: "◆" },
+          { name: "Kano Model", glyph: "▦" },
+          { name: "Journey Mapping", glyph: "⌖" },
+          { name: "Personas", glyph: "◉" },
+          { name: "Stakeholder Management", glyph: "◍" },
+          { name: "Wireframing", glyph: "▭" }
+        ]
+      },
+      {
+        id: "ai",
+        label: "AI & GenAI",
+        icon: "⌬",
+        skills: [
+          { name: "RAG" },
+          { name: "AI Agents" },
+          { name: "Tool Calling" },
+          { name: "Prompt Engineering" },
+          { name: "Fine-tuning (QLoRA, PEFT)" },
+          { name: "LLM Evaluation" },
+          { name: "OpenAI API" },
+          { name: "Gemini API" },
+          { name: "Hugging Face" },
+          { name: "PyTorch" },
+          { name: "scikit-learn" },
+          { name: "Transformers" },
+          { name: "CNNs" }
+        ]
+      },
+      {
+        id: "data",
+        label: "Data",
+        icon: "◔",
+        skills: [
+          { name: "SQL" },
+          { name: "pandas" },
+          { name: "NumPy" },
+          { name: "Power BI (DAX, Power Query)" },
+          { name: "Matplotlib" },
+          { name: "Excel" },
+          { name: "Hypothesis Testing" },
+          { name: "K-Means" },
+          { name: "Logistic Regression" },
+          { name: "Association Rule Mining" }
+        ]
+      },
+      {
+        id: "engineering",
+        label: "Engineering",
+        icon: "⌘",
+        skills: [
+          { name: "Python" },
+          { name: "JavaScript", svg: "javascript.svg" },
+          { name: "C++" },
+          { name: "React.js", svg: "react.svg" },
+          { name: "Node.js", svg: "nodedotjs.svg" },
+          { name: "Express.js", svg: "express.svg" },
+          { name: "FastAPI" },
+          { name: "MongoDB", svg: "mongodb.svg" },
+          { name: "Firestore" },
+          { name: "Pinecone" },
+          { name: "REST APIs" },
+          { name: "Docker" },
+          { name: "GCP Cloud Run" },
+          { name: "pytest" },
+          { name: "Git", svg: "github.svg" },
+          { name: "Postman", svg: "postman.svg" },
+          { name: "UML" },
+          { name: "Figma", svg: "figma.svg" }
+        ]
+      }
+    ];
 
     const [activeTab, setActiveTab] = React.useState(0);
     const [hovered, setHovered] = React.useState(null);
@@ -71,11 +102,13 @@ function Skills() {
           <div className="skill-tabs">
             {categories.map((cat, i) => (
               <button
+                type="button"
                 key={cat.id}
+                aria-pressed={activeTab === i}
                 className={`skill-tab-btn ${activeTab === i ? 'skill-tab-active' : ''}`}
                 onClick={() => { setActiveTab(i); setHovered(null); }}
               >
-                <span className="skill-tab-icon">{cat.icon}</span>
+                <span className="skill-tab-icon" aria-hidden="true">{cat.icon}</span>
                 <span>{cat.label}</span>
               </button>
             ))}
@@ -96,48 +129,15 @@ function Skills() {
                 >
                   <div className="skill-hex-border"></div>
                   <div className="skill-hex-inner">
-                    <div className="skill-icon-container">
-
-  {skill.icon &&
-  skill.icon.endsWith(".svg") ? (
-
-    <img
-      src={`assets/icons/${skill.icon}`}
-      alt={skill.name}
-      className="skill-svg-icon"
-    />
-
-  ) : (
-
-  skill.icon ? (
-
-    <div className="skill-generic-icon">
-
-      {skill.icon === "product-thinking" && "◈"}
-      {skill.icon === "user-research" && "⌕"}
-      {skill.icon === "user-stories" && "☰"}
-      {skill.icon === "prd" && "▤"}
-      {skill.icon === "requirements" && "◫"}
-      {skill.icon === "journey-mapping" && "⌖"}
-      {skill.icon === "personas" && "◉"}
-      {skill.icon === "market-research" && "◔"}
-      {skill.icon === "competitor-analysis" && "◎"}
-      {skill.icon === "prioritization" && "◆"}
-      {skill.icon === "stakeholder" && "◍"}
-      {skill.icon === "collaboration" && "✦"}
-
-    </div>
-
-  ) : (
-
-    <div className="skill-placeholder-icon"></div>
-
-  )
-
-)}
-
-
-</div>
+                    <div className="skill-icon-container" aria-hidden="true">
+                      {skill.svg ? (
+                        <img src={`assets/icons/${skill.svg}`} alt="" className="skill-svg-icon" />
+                      ) : skill.glyph ? (
+                        <div className="skill-generic-icon">{skill.glyph}</div>
+                      ) : (
+                        <div className="skill-placeholder-icon"></div>
+                      )}
+                    </div>
                     <div className="skill-hex-name">{skill.name}</div>
                   </div>
                 </div>

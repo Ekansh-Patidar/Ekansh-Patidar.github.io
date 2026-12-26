@@ -51,6 +51,48 @@ function Contact() {
         )
       },
       {
+        id: 'huggingface',
+        label: 'Hugging Face',
+        value: 'huggingface.co/Ekansh16',
+        href: 'https://huggingface.co/Ekansh16',
+        external: true,
+        icon: (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+            <line x1="9" x2="9.01" y1="9" y2="9"/>
+            <line x1="15" x2="15.01" y1="9" y2="9"/>
+          </svg>
+        )
+      },
+      {
+        id: 'leetcode',
+        label: 'LeetCode',
+        value: 'leetcode.com/u/ekanshpatidar007',
+        href: 'https://leetcode.com/u/ekanshpatidar007/',
+        external: true,
+        icon: (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
+            <path d="m18 16 4-4-4-4"/>
+            <path d="m6 8-4 4 4 4"/>
+            <path d="m14.5 4-5 16"/>
+          </svg>
+        )
+      },
+      {
+        id: 'geeksforgeeks',
+        label: 'GeeksforGeeks',
+        value: 'geeksforgeeks.org/profile/ekanshpatidar16',
+        href: 'https://www.geeksforgeeks.org/profile/ekanshpatidar16',
+        external: true,
+        icon: (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20">
+            <polyline points="4 17 10 11 4 5"/>
+            <line x1="12" x2="20" y1="19" y2="19"/>
+          </svg>
+        )
+      },
+      {
         id: 'location',
         label: 'Location',
         value: 'Hyderabad, India',
@@ -74,19 +116,21 @@ function Contact() {
           </h2>
 
           <p className="contact-intro-text">
-            I'm always open to discussing new opportunities, collaborations, or just having a chat about product and technology. Feel free to reach out!
+            I'm always open to discussing new opportunities, collaborations, or just having a chat about product and AI. Feel free to reach out!
           </p>
 
-          {/* Contact card grid — 3 top, 2 bottom centered */}
+          {/* Contact card grid — 3 per row, last row of 2 centred */}
           <div className="contact-grid">
             {contacts.map((contact) => {
               const isHov = hovered === contact.id;
+              const isExternal = contact.href && contact.external;
               const Tag = contact.href ? 'a' : 'div';
               const extraProps = contact.href
                 ? {
                     href: contact.href,
                     target: contact.external ? '_blank' : undefined,
                     rel: contact.external ? 'noopener noreferrer' : undefined,
+                    'aria-label': isExternal ? `${contact.label}: ${contact.value} (opens in a new tab)` : undefined,
                   }
                 : {};
 
@@ -98,7 +142,7 @@ function Contact() {
                   onMouseEnter={() => setHovered(contact.id)}
                   onMouseLeave={() => setHovered(null)}
                 >
-                  <div className="contact-card-icon-box">
+                  <div className="contact-card-icon-box" aria-hidden="true">
                     {contact.icon}
                   </div>
                   <div className="contact-card-text">
