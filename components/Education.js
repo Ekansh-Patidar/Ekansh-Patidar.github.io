@@ -2,10 +2,10 @@ function Education() {
     try {
         const educationData = [
             {
-                degree: 'M.Tech, Product Design & Management',
+                degree: 'M.Tech, Product Design and Management',
                 institution: 'IIIT Hyderabad',
-                duration: 'Aug 2025 – Present',
-                details: null,
+                duration: 'Jul 2025 – Jul 2027',
+                details: 'CGPA: 8.56/10',
                 current: true,
                 left: '68%',
                 top: '14%',
@@ -15,9 +15,9 @@ function Education() {
                 label: 'M.Tech'
             },
             {
-                degree: 'B.Tech, Computer Science',
+                degree: 'B.Tech, Computer Science and Engineering',
                 institution: 'UIT RGPV, Bhopal',
-                duration: '2020 – 2024',
+                duration: 'Aug 2020 – May 2024',
                 details: 'CGPA: 8.36/10',
                 current: false,
                 left: '38%',

@@ -93,12 +93,10 @@ const UserTracker = (() => {
       'ep_ignored_projects',
       'ep_category_opens'
     ].forEach(k => localStorage.removeItem(k));
-    console.log('[UserTracker] Reset complete.');
   }
 
   // Initialize on load
   const sessionId = getSessionId();
-  console.log('[UserTracker] Session:', sessionId);
 
   return {
     sessionId,

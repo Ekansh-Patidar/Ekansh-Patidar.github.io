@@ -2,23 +2,28 @@ function Achievements() {
   try {
     const achievements = [
       {
-        title: 'NASSCOM Hackathon',
-        description: 'Built real-time booking app with React + Firebase',
+        title: 'Case-a-thon Finalist',
+        description: 'PM Club, IIIT Hyderabad. Reached the final round as a Top 10 team out of 70+.',
         icon: 'trophy'
       },
       {
-        title: 'DSA Excellence',
-        description: '500+ problems solved across platforms',
+        title: 'GATE & PGEE',
+        description: 'GATE AIR 3012 (Computer Science) | AIR 4521 (Data Science & AI). IIIT Hyderabad PGEE Rank 161.',
+        icon: 'award'
+      },
+      {
+        title: 'DSA',
+        description: '500+ problems solved across LeetCode and GeeksforGeeks.',
         links: [
           { label: 'LeetCode', url: 'https://leetcode.com/u/ekanshpatidar007/' },
-          { label: 'GeeksforGeeks', url: '#' }
+          { label: 'GeeksforGeeks', url: 'https://www.geeksforgeeks.org/profile/ekanshpatidar16' }
         ],
         icon: 'code'
       },
       {
-        title: 'GATE Success',
-        description: 'CSE AIR 3012 | DA AIR 4521',
-        icon: 'award'
+        title: 'NASSCOM Hackathon',
+        description: 'Built a real-time appointment booking app with React and Firebase.',
+        icon: 'calendar-check'
       }
     ];
 
@@ -26,11 +31,11 @@ function Achievements() {
       <section id="achievements" className="section-padding" style={{ background: 'rgba(10,10,10,0.5)' }} data-name="achievements" data-file="components/Achievements.js">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-5xl font-bold mb-12"><span className="text-white">Achievements</span></h2>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {achievements.map((achievement, index) => (
               <div key={index} className="glass-card rounded-xl p-6 text-center hover:glow-effect transition-all duration-300">
                 <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style={{ background: 'rgba(255,255,255,0.08)' }}>
-                  <div className={`icon-${achievement.icon} text-2xl text-white`}></div>
+                  <div className={`icon-${achievement.icon} text-2xl text-white`} aria-hidden="true"></div>
                 </div>
                 <h3 className="text-xl font-bold text-white mb-2">{achievement.title}</h3>
                 <p className="text-[rgba(255,255,255,0.6)] mb-3">{achievement.description}</p>
@@ -42,7 +47,7 @@ function Achievements() {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-white hover:text-[rgba(255,255,255,0.7)] transition-colors text-sm"
+                        className="text-white underline underline-offset-4 hover:text-[rgba(255,255,255,0.7)] transition-colors text-sm"
                       >
                         {link.label}
                       </a>

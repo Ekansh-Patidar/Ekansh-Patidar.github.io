@@ -21,8 +21,8 @@
 
   const CAT_META = {
     "case-studies": { emoji: "", label: "Case Studies" },
-    "product-research": { emoji: "", label: "Product & Research" },
-    "technical": { emoji: "", label: "Technical" },
+    "design-research": { emoji: "", label: "Product & Research" },
+    "engineering": { emoji: "", label: "Technical" },
     "ai-ml": { emoji: "", label: "AI & ML" },
   };
 

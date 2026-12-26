@@ -156,6 +156,10 @@
         ::-webkit-scrollbar-thumb:hover {
           background: rgba(255, 255, 255, 0.5);
         }
+        /* Keep section headings clear of the fixed nav when jumping to #anchors */
+        section[id] {
+          scroll-margin-top: 72px;
+        }
       }
 
       @layer utilities {

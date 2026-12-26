@@ -9,39 +9,36 @@ const EXPERIENCES = [
     companyUrl: 'https://www.persistent.com/',
     location: 'Remote',
     duration: 'Jun 2023 – Aug 2023',
-    summary: 'Built DBMS mini-projects and strengthened SQL, schema design, and data structures fundamentals.',
+    summary: 'Designed database schemas and wrote optimised multi-table SQL queries in DBMS mini-projects, alongside structured DSA tasks.',
     tags: ['SQL', 'DBMS', 'Data Structures'],
     highlights: [
       { value: 'SQL', label: 'Core Focus' },
       { value: 'DBMS', label: 'Domain' },
-      { value: 'Certified', label: 'Outcome' }
+      { value: 'DSA', label: 'Practice' }
     ],
     points: [
-      'Developed DBMS mini-projects with optimized schema design',
-      'Wrote efficient SQL queries and practiced normalization techniques',
-      'Completed DSA assignments covering arrays, trees, and sorting',
-      'Earned internship certification after practical evaluations'
+      'Designed database schemas for DBMS mini-projects',
+      'Wrote optimised multi-table SQL queries',
+      'Completed structured DSA tasks'
     ]
   },
   {
     role: 'SDE Intern',
     company: 'Safar Wanderlust',
     companyUrl: 'https://www.linkedin.com/company/safarwanderlust/',
-    location: 'Indore',
+    location: 'Indore, Madhya Pradesh',
     duration: 'Jan 2024 – Apr 2024',
-    summary: 'Built an internal operations platform managing 200+ leads, cutting manual processing time by ~30%.',
-    tags: ['React', 'React Query', 'Internal Tools'],
+    summary: 'Built the internal operations web interface staff use to manage 200+ leads, cutting manual processing time by 30%.',
+    tags: ['React.js', 'React Query', 'REST APIs'],
     highlights: [
       { value: '200+', label: 'Leads Managed' },
-      { value: '~40%', label: 'Fewer Mismatches' },
-      { value: '~30%', label: 'Time Saved' }
+      { value: '40%', label: 'Fewer Mismatches' },
+      { value: '30%', label: 'Less Manual Time' }
     ],
     points: [
-      'Built an internal operations platform to manage 200+ leads and ongoing trips',
-      'Implemented real-time data sync using React Query for seamless updates',
-      'Reduced data mismatches by ~40% through improved state management',
-      'Cut manual processing time by ~30% with automated workflows',
-      'Designed responsive UI for field employees across devices'
+      'Built the internal operations web interface staff use to manage 200+ leads and track ongoing trips and traveller records',
+      'Worked mainly on the frontend (React.js), fetching backend data through REST APIs with React Query for real-time sync',
+      'Cut data mismatches by 40% and manual processing time by 30%'
     ]
   },
   // Add more experiences here -> they auto-alternate left/right
@@ -50,22 +47,22 @@ const EXPERIENCES = [
     company: 'Krypton AI Technologies',
     companyUrl: 'https://www.linkedin.com/company/krypton-ai-technologies-private-limited/',
     location: 'Remote',
-    duration: 'Jun 2026 – Present',
-    summary: 'Driving 0-to-1 product definition for a property management SaaS platform — research, PRD, and UML modelling.',
-    tags: ['Product Discovery', 'PRD', 'UML Modelling', 'Market Research', 'Stakeholder Management', '0-to-1'],
+    duration: 'Jun 2026 – Aug 2026',
+    summary: 'Product definition for an Indian property management platform: made the research-backed case for an owner-first MVP, which the team adopted, then wrote the PRDs through to prototype stage.',
+    tags: ['Product Discovery', 'PRD', 'MVP Scoping', 'User Stories', 'UML Modelling', 'Stakeholder Management'],
     highlights: [
-      { value: '15+', label: 'User Interviews' },
-      { value: '50+', label: 'Requirements' },
+      { value: '15+', label: 'Interviews (with team)' },
+      { value: '20+', label: 'Requirements' },
       { value: '8', label: 'Core Modules' }
     ],
     points: [
-      'Led market and competitive research across 5+ Indian proptech products to define customer segmentation and MVP scope for a property management SaaS platform',
-      'Conducted 15+ stakeholder and user interviews to uncover how Indian property owners manage rent, tenants, and maintenance workflows',
-      'Authored the Product Requirements Document, consolidating 50+ functional requirements across 8 core modules including Dashboard, Payments, and Maintenance',
-      'Defined the Owner Dashboard as a cross-module aggregation layer, structuring information hierarchy to surface portfolio-level insights without duplicating source data',
-      'Translated product requirements into UML class and sequence diagrams, bridging product decisions with engineering implementation',
-      'Collaborated with engineering on data-model design, aligning database schema with product workflows on a Node.js/Firebase backend',
-      'Worked at the intersection of product, design, and engineering — translating ambiguous 0-to-1 problems into structured, buildable requirements'
+      'Made the research-backed case for an owner-first MVP (owners managing 1–10 properties) instead of building for owners and tenants at once; the team adopted it',
+      'Studied 5+ Indian proptech products and ran 15+ stakeholder and user interviews with the team to define customer segments and MVP scope',
+      'Authored PRDs covering 20+ functional requirements across 8 core modules, written as user stories with acceptance criteria',
+      'Defined the Owner Dashboard as a single cross-module view of portfolio insights without duplicating source data',
+      'Translated requirements into UML class and sequence diagrams; aligned the data model with engineering on a Node.js / Firebase backend',
+      'Used Generative AI tools for research synthesis and documentation',
+      'Took the product to prototype stage'
     ]
   }
 ];
