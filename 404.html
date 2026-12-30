@@ -1,82 +1,106 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Page not found | Ekansh Patidar</title>
+    <meta name="description" content="This page doesn't exist. Head back to Ekansh Patidar's portfolio." />
     <meta name="robots" content="noindex" />
-    <!-- GitHub Pages serves this file at any missing URL, so every path here is root-absolute. -->
+    <meta name="author" content="Ekansh Patidar" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0c0a1a" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ekansh Patidar" />
+    <meta property="og:title" content="Page not found | Ekansh Patidar" />
+    <meta property="og:description" content="This page doesn't exist. Head back to Ekansh Patidar's portfolio." />
+    
+    <meta property="og:image" content="https://ekansh-patidar.github.io/assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ekansh Patidar, Product and AI, M.Tech Product Design and Management, IIIT Hyderabad" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Page not found | Ekansh Patidar" />
+    <meta name="twitter:description" content="This page doesn't exist. Head back to Ekansh Patidar's portfolio." />
+    <meta name="twitter:image" content="https://ekansh-patidar.github.io/assets/og-cover.png" />
+    <meta name="twitter:image:alt" content="Ekansh Patidar, Product and AI, M.Tech Product Design and Management, IIIT Hyderabad" />
+
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-    <style>
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(255, 255, 255, 0.07), transparent 65%), #000;
-        color: #fff;
-        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-        text-align: center;
-        padding: 2rem 1.5rem;
-        overflow: hidden;
-      }
-      .orbit {
-        position: fixed;
-        inset: 50% auto auto 50%;
-        width: 900px;
-        height: 340px;
-        transform: translate(-50%, -50%) rotate(-12deg);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 50%;
-        pointer-events: none;
-      }
-      .orbit::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        right: -5px;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: #fff;
-        box-shadow: 0 0 14px rgba(255, 255, 255, 0.8);
-      }
-      main { position: relative; max-width: 520px; }
-      .code { color: #fff; font-size: clamp(4.5rem, 18vw, 8rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; margin: 0; }
-      h1 { font-size: 1.5rem; margin: 0.75rem 0 0.5rem; }
-      p { color: rgba(255, 255, 255, 0.7); line-height: 1.6; margin: 0 0 2rem; }
-      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
-      a {
-        display: inline-block;
-        padding: 0.75rem 1.4rem;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        color: #fff;
-        text-decoration: none;
-        font-weight: 600;
-      }
-      a.primary { background: #fff; color: #000; border-color: #fff; }
-      a:hover { opacity: 0.85; }
-      a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-    </style>
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+    <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    
+    <link rel="stylesheet" href="/assets/css/site.css" />
+
+    <!-- Theme before first paint: saved choice, else system preference, else dark -->
+    <script>
+      (function () {
+        var d = document.documentElement, t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        d.setAttribute("data-theme", t);
+        d.classList.add("js");
+      })();
+    </script>
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/analytics.js" defer></script>
+
   </head>
-  <body>
-    <div class="orbit" aria-hidden="true"></div>
-    <main>
-      <p class="code">404</p>
+  <body class="nf-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas class="starfield" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/index.html">
+          <span class="brand-mark" aria-hidden="true"></span>Ekansh Patidar
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="/index.html#work">Work</a></li>
+            <li><a href="/index.html#experience">Experience</a></li>
+            <li><a href="/index.html#achievements">Achievements</a></li>
+            <li><a href="/index.html#skills">Skills</a></li>
+            <li><a href="/index.html#about">About</a></li>
+            <li><a href="/index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <a class="btn btn--small btn--primary header-resume" href="https://drive.google.com/file/d/157MZDX_0CSd-JMlx8R0SS4hTHs8Ogude/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+          <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="container nf-main">
+      <p class="nf-code">404</p>
       <h1>This page drifted out of orbit.</h1>
       <p>The link may be old or mistyped. Everything else is one click away.</p>
-      <div class="actions">
-        <a class="primary" href="/">Back to home</a>
-        <a href="/#projects">See projects</a>
-        <a href="/#contact">Contact</a>
+      <div class="hero-actions nf-actions">
+        <a class="btn btn--primary" href="/">Back to home</a>
+        <a class="btn btn--ghost" href="/#work">See the work</a>
+        <a class="btn btn--ghost" href="/#contact">Contact</a>
       </div>
     </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Ekansh Patidar · Hyderabad, India</p>
+        <ul class="footer-links">
+          <li><a href="mailto:ekanshpatidar007@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/ekansh-patidar" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/Ekansh-Patidar" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://huggingface.co/Ekansh16" target="_blank" rel="noopener noreferrer">Hugging Face</a></li>
+          <li><a href="/index.html#top">Back to top</a></li>
+        </ul>
+      </div>
+    </footer>
   </body>
 </html>

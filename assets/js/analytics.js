@@ -8,7 +8,7 @@
  *
  * What it records: page views, plus clicks on case-study links and outbound
  * links (GitHub, demos, Drive, resume, LinkedIn...), as GoatCounter "events".
- * No cookies, no personal data. user-tracker.js is separate and stays local.
+ * No cookies, no personal data.
  */
 const GOATCOUNTER_CODE = ''; // [ADD] your GoatCounter code
 

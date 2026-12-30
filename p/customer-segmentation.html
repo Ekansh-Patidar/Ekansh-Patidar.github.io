@@ -1,67 +1,107 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Customer Segmentation case study | Ekansh Patidar</title>
-    <meta name="description" content="Case study: Ekansh Patidar diagnosed a retail pilot campaign&#x27;s 2,719 MU loss, segmented 2,054 customers with K-Means and built a logistic regression response model (ROC-AUC 0.89); targeting the top 18% gives an expected profit of 1,173 MU." />
+    <title>Customer Segmentation &amp; Campaign Targeting case study | Ekansh Patidar</title>
+    <meta name="description" content="Case study: Ekansh Patidar diagnosed a retail pilot campaign's 2,719 MU loss, segmented 2,054 customers with K-Means and built a logistic regression response model (ROC-AUC 0.89); targeting the top 18% gives an expected profit of 1,173 MU." />
     <link rel="canonical" href="https://ekansh-patidar.github.io/p/customer-segmentation.html" />
+    <meta name="author" content="Ekansh Patidar" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0c0a1a" />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Ekansh Patidar" />
-    <meta property="og:title" content="Customer segmentation and campaign targeting for a retail campaign" />
-    <meta property="og:description" content="Case study: Ekansh Patidar diagnosed a retail pilot campaign&#x27;s 2,719 MU loss, segmented 2,054 customers with K-Means and built a logistic regression response model (ROC-AUC 0.89); targeting the top 18% gives an expected profit of 1,173 MU." />
+    <meta property="og:title" content="Customer Segmentation &amp; Campaign Targeting case study | Ekansh Patidar" />
+    <meta property="og:description" content="Case study: Ekansh Patidar diagnosed a retail pilot campaign's 2,719 MU loss, segmented 2,054 customers with K-Means and built a logistic regression response model (ROC-AUC 0.89); targeting the top 18% gives an expected profit of 1,173 MU." />
     <meta property="og:url" content="https://ekansh-patidar.github.io/p/customer-segmentation.html" />
     <meta property="og:image" content="https://ekansh-patidar.github.io/assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Ekansh Patidar, Product and AI, M.Tech Product Design and Management, IIIT Hyderabad" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Customer segmentation and campaign targeting for a retail campaign" />
-    <meta name="twitter:description" content="Case study: Ekansh Patidar diagnosed a retail pilot campaign&#x27;s 2,719 MU loss, segmented 2,054 customers with K-Means and built a logistic regression response model (ROC-AUC 0.89); targeting the top 18% gives an expected profit of 1,173 MU." />
+    <meta name="twitter:title" content="Customer Segmentation &amp; Campaign Targeting case study | Ekansh Patidar" />
+    <meta name="twitter:description" content="Case study: Ekansh Patidar diagnosed a retail pilot campaign's 2,719 MU loss, segmented 2,054 customers with K-Means and built a logistic regression response model (ROC-AUC 0.89); targeting the top 18% gives an expected profit of 1,173 MU." />
     <meta name="twitter:image" content="https://ekansh-patidar.github.io/assets/og-cover.png" />
+    <meta name="twitter:image:alt" content="Ekansh Patidar, Product and AI, M.Tech Product Design and Management, IIIT Hyderabad" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="case-study.css" />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <meta name="theme-color" content="#000000" />
+
+    <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    
+    <link rel="stylesheet" href="../assets/css/site.css" />
+
+    <!-- Theme before first paint: saved choice, else system preference, else dark -->
+    <script>
+      (function () {
+        var d = document.documentElement, t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        d.setAttribute("data-theme", t);
+        d.classList.add("js");
+      })();
+    </script>
+    <script src="../assets/js/main.js" defer></script>
     <script src="../assets/js/analytics.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Customer segmentation and campaign targeting for a retail campaign","description":"Case study: Ekansh Patidar diagnosed a retail pilot campaign's 2,719 MU loss, segmented 2,054 customers with K-Means and built a logistic regression response model (ROC-AUC 0.89); targeting the top 18% gives an expected profit of 1,173 MU.","url":"https://ekansh-patidar.github.io/p/customer-segmentation.html","image":"https://ekansh-patidar.github.io/assets/og-cover.png","author":{"@type":"Person","name":"Ekansh Patidar","url":"https://ekansh-patidar.github.io/"}}</script>
   </head>
-  <body>
-    <header class="cs-header">
-      <div class="cs-header-inner">
-        <a class="cs-brand" href="../index.html">Ekansh Patidar</a>
-        <nav class="cs-nav" aria-label="Site">
-          <a href="../index.html#projects">Projects</a>
-          <a class="cs-nav-optional" href="../index.html#experience">Experience</a>
-          <a href="../index.html#contact">Contact</a>
+  <body class="cs-page" data-accent="data">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas class="starfield" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true"></span>Ekansh Patidar
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="../index.html#work">Work</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#achievements">Achievements</a></li>
+            <li><a href="../index.html#skills">Skills</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+          </ul>
         </nav>
+        <div class="header-actions">
+          <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <a class="btn btn--small btn--primary header-resume" href="https://drive.google.com/file/d/157MZDX_0CSd-JMlx8R0SS4hTHs8Ogude/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+          <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
       </div>
     </header>
-
-    <main class="cs-main">
-      <a class="cs-back" href="../index.html#projects">← All projects</a>
-      <p class="cs-eyebrow">Data &amp; Analytics · Case study</p>
-      <h1>Customer segmentation and campaign targeting for a retail campaign</h1>
-      <p class="cs-lede">Why a retail pilot campaign lost money, and how targeting the right customers could make the next one profitable.</p>
-
+    <main id="main" class="container cs-main">
+      <a class="back-link" href="../index.html#work">← All work</a>
+      <p class="eyebrow">Data &amp; Analytics · Case study</p>
+      <h1 class="cs-title">Customer segmentation and campaign targeting for a retail campaign</h1>
+      <p class="cs-challenge">A retail pilot campaign lost 2,719 MU</p>
+      
+      
       <ul class="cs-stats" aria-label="Key numbers">
-        <li><span class="cs-stat-value">−2,719 MU</span><span class="cs-stat-label">Pilot campaign result</span></li>
-        <li><span class="cs-stat-value">+1,173 MU</span><span class="cs-stat-label">Expected profit, top 18% targeted</span></li>
-        <li><span class="cs-stat-value">0.89</span><span class="cs-stat-label">ROC-AUC of the response model</span></li>
-        <li><span class="cs-stat-value">2,240</span><span class="cs-stat-label">Customer records cleaned</span></li>
+        <li><span class="stat-value">−2,719 MU</span><span class="stat-label">Pilot campaign result</span></li>
+        <li><span class="stat-value">+1,173 MU</span><span class="stat-label">Expected profit, top 18% targeted</span></li>
+        <li><span class="stat-value">0.89</span><span class="stat-label">ROC-AUC of the response model</span></li>
+        <li><span class="stat-value">2,240</span><span class="stat-label">Customer records cleaned</span></li>
       </ul>
 
-      <section aria-labelledby="problem">
+      <section class="cs-section" aria-labelledby="problem">
         <h2 id="problem">Problem</h2>
         <p>A retail pilot campaign lost money. Only <strong>15.2%</strong> of customers responded, against the <strong>27.3%</strong> needed to break even, so the pilot lost <strong>2,719 MU</strong> (monetary units). The question was whether better targeting could make the next campaign profitable.</p>
       </section>
 
-      <section aria-labelledby="what-i-did">
+      <section class="cs-section" aria-labelledby="what-i-did">
         <h2 id="what-i-did">What I did</h2>
-        <ul>
+        <ul class="cs-list">
           <li>Cleaned <strong>2,240 customer records</strong> in Power Query and pandas, removing <strong>182 duplicates</strong> and invalid values.</li>
           <li>Diagnosed the loss: a 15.2% response rate against the 27.3% needed to break even, with even the most affluent segment falling short.</li>
           <li>Segmented <strong>2,054 customers into 3 personas</strong> with K-Means: affluent, deal-seeking families, and budget-constrained.</li>
@@ -70,53 +110,47 @@
         </ul>
       </section>
 
-      <section aria-labelledby="decisions">
-        <h2 id="decisions">Decisions I made, and why</h2>
-        <article class="cs-decision">
-          <h3>Diagnosed the loss before modelling anything</h3>
-          <p>Comparing the 15.2% response rate with the 27.3% break-even rate showed how big the gap was, and that even the most affluent segment fell short of break-even.</p>
-        </article>
-        <article class="cs-decision">
-          <h3>Moved from segments to individual response scores</h3>
-          <p>Since even the most affluent segment fell short of break-even, targeting by segment alone couldn't make the campaign pay. A logistic regression model (ROC-AUC 0.89) scores individual customers on how likely they are to respond.</p>
-        </article>
-        <article class="cs-decision">
-          <h3>Targeted only the top 18%</h3>
-          <p>Restricting the campaign to the top 18% of customers turns the pilot's 2,719 MU loss into an expected profit of 1,173 MU.</p>
-        </article>
+      <section class="cs-section" aria-labelledby="decisions">
+        <h2 id="decisions">The decisions I made, and why</h2>
+        <article class="decision"><h3>Diagnosed the loss before modelling anything</h3><p>Comparing the 15.2% response rate with the 27.3% break-even rate showed how big the gap was, and that even the most affluent segment fell short of break-even.</p></article>
+        <article class="decision"><h3>Moved from segments to individual response scores</h3><p>Since even the most affluent segment fell short of break-even, targeting by segment alone couldn't make the campaign pay. A logistic regression model (ROC-AUC 0.89) scores individual customers on how likely they are to respond.</p></article>
+        <article class="decision"><h3>Targeted only the top 18%</h3><p>Restricting the campaign to the top 18% of customers turns the pilot's 2,719 MU loss into an expected profit of 1,173 MU.</p></article>
       </section>
 
-      <section aria-labelledby="result">
+      <section class="cs-section" aria-labelledby="result">
         <h2 id="result">Result</h2>
         <p class="cs-result">Targeting the top 18% turns a <strong>2,719 MU loss</strong> into an <strong>expected profit of 1,173 MU</strong>, backed by a response model with ROC-AUC 0.89 and a 4-page Power BI dashboard.</p>
       </section>
 
-      <section aria-labelledby="stack">
+      <section class="cs-section" aria-labelledby="stack">
         <h2 id="stack">Stack</h2>
-        <ul class="cs-chips">
-          <li>pandas</li>
-          <li>Power Query</li>
-          <li>K-Means</li>
-          <li>Logistic Regression</li>
-          <li>Power BI</li>
-          <li>DAX</li>
-        </ul>
+        <ul class="tags tags--large"><li>pandas</li><li>Power Query</li><li>K-Means</li><li>Logistic Regression</li><li>Power BI</li><li>DAX</li></ul>
       </section>
 
-      <section aria-labelledby="links">
+      <section class="cs-section" aria-labelledby="links">
         <h2 id="links">Links</h2>
-        <p class="cs-note">Code repository coming soon.<!-- TODO: add repo URL once pushed --></p>
+        <p class="inert-note">Code repository coming soon.</p>
       </section>
-    </main>
 
-    <footer class="cs-footer">
-      <div class="cs-footer-inner">
-        <span>© 2026 Ekansh Patidar</span>
-        <span>
-          <a href="mailto:ekanshpatidar007@gmail.com">ekanshpatidar007@gmail.com</a> ·
-          <a href="https://www.linkedin.com/in/ekansh-patidar" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-          <a href="../index.html">Home</a>
-        </span>
+      <nav class="cs-next" aria-label="Other case studies">
+        <p class="eyebrow">More case studies</p>
+        <ul>
+          <li data-accent="ai"><a href="sitechat.html"><span class="cs-next-cat">AI &amp; ML</span>Website visitors ask questions a business's own documents can answer</a></li>
+          <li data-accent="ai"><a href="hinglish-song-generator.html"><span class="cs-next-cat">AI &amp; ML</span>Could a 7B model learn to write Hinglish lyrics on a single Kaggle T4?</a></li>
+          <li data-accent="product"><a href="eventassist.html"><span class="cs-next-cat">Case Studies &amp; Research</span>Campus event entry ran on a third-party ticketing tool</a></li>
+        </ul>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Ekansh Patidar · Hyderabad, India</p>
+        <ul class="footer-links">
+          <li><a href="mailto:ekanshpatidar007@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/ekansh-patidar" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/Ekansh-Patidar" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://huggingface.co/Ekansh16" target="_blank" rel="noopener noreferrer">Hugging Face</a></li>
+          <li><a href="../index.html#top">Back to top</a></li>
+        </ul>
       </div>
     </footer>
   </body>
