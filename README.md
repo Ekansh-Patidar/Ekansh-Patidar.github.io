@@ -36,10 +36,10 @@ The local Python server doesn't serve `404.html` for missing pages; open `/404.h
 
 1. Edit `assets/js/projects-data.js`. The schema is documented at the top of the file.
    - `outcome` is required, and must be a result, not a method.
-   - `links` must be real https URLs. Leave the array empty rather than add a placeholder.
+   - `links` must be real https URLs, and every project needs at least one (code, demo, model or write-up). Never add a placeholder.
    - `timeframe` and `role` are optional. When `null` they're hidden.
    - `category` is one of `product`, `ai`, `data` or `eng`, and sets the card's colour and filter.
-2. Run `node build/build.mjs`. It refuses to build if a project is missing an outcome, has an unknown category, or has a non-https link.
+2. Run `node build/build.mjs`. It refuses to build if a project is missing an outcome or a link, has an unknown category, or has a non-https link.
 3. Check the result locally, then commit the data file and the generated HTML together.
 
 ## Add a case study
@@ -55,7 +55,6 @@ A case study is a project with `slug`, `featured: true` and a `caseStudy` object
 | `decisions` | `[title, why]` pairs |
 | `testing` | Optional: `{ intro, steps: [[title, body]] }`, rendered as "How I tested it" |
 | `result` | One paragraph |
-| `noLinksNote` | Optional text shown when there are no links yet |
 
 The build writes `p/<slug>.html`, adds the page to `sitemap.xml`, and links it from the home page and from the other case studies. Keep it to four featured projects so the 2 × 2 grid stays balanced.
 

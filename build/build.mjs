@@ -34,6 +34,7 @@ for (const p of PROJECTS) {
   if (!catIds.has(p.category)) throw new Error(`${p.id}: unknown category "${p.category}"`);
   if (p.slug && !p.caseStudy) throw new Error(`${p.id}: has a slug but no caseStudy`);
   if (p.featured && !p.slug) throw new Error(`${p.id}: featured projects need a case study`);
+  if (!p.links.length) throw new Error(`${p.id}: add at least one link (code, demo, model or write-up)`);
   for (const l of p.links) if (!/^https:\/\//.test(l.url)) throw new Error(`${p.id}: bad link ${l.url}`);
 }
 
@@ -320,9 +321,7 @@ function featureCard(p) {
 }
 
 function projectCard(p) {
-  const actions = p.links.length
-    ? p.links.map((l) => `<a class="text-link" href="${l.url}" ${ext}>${esc(linkText(l))} ${icon("out")}</a>`).join("\n                ")
-    : `<span class="inert-note">Repo coming soon</span>`;
+  const actions = p.links.map((l) => `<a class="text-link" href="${l.url}" ${ext}>${esc(linkText(l))} ${icon("out")}</a>`).join("\n                ");
   return `
             <article class="project-card" data-accent="${p.category}" data-category="${p.category}" data-reveal>
               <div class="card-top">
@@ -595,7 +594,7 @@ function caseStudyPage(p, others) {
               )
               .join("\n            ")}
           </div>`
-    : `<p class="inert-note">${esc(cs.noLinksNote || "Links coming soon.")}</p>`;
+    : "";
   return `${head({
     title: `${p.title} case study | Ekansh Patidar`,
     description: cs.meta,

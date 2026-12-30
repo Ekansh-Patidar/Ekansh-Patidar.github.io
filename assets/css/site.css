@@ -475,7 +475,6 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 22%, transparent);
 }
 
-.inert-note { font-size: var(--fs-sm); color: var(--text-faint); font-style: italic; }
 
 /* ── 5. Home sections ────────────────────────────────────────────────────── */
 .section { padding-top: var(--section-y); }

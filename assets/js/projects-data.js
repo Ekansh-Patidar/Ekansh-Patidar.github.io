@@ -21,8 +21,8 @@
  *   featured        true = big card above the work history (keep it to 4)
  *   caseStudy       content for p/<slug>.html (featured projects only)
  *
- * Every number must match the resume. No estimates. Never add a link that
- * doesn't resolve: leave links empty instead.
+ * Every number must match the resume. No estimates. Every project needs at
+ * least one working link; the build refuses a project without one.
  */
 
 globalThis.PROJECT_CATEGORIES = [
@@ -329,7 +329,7 @@ globalThis.PROJECTS = [
     timeframe: null,
     category: "data",
     stack: ["pandas", "Power Query", "K-Means", "Logistic Regression", "Power BI", "DAX"],
-    links: [], // TODO: add repo URL once pushed
+    links: [{ label: "Code on GitHub", url: "https://github.com/Ekansh-Patidar/Retail-Customer-Analytics", type: "code" }],
     featured: true,
     caseStudy: {
       pageTitle: "Customer segmentation and campaign targeting for a retail campaign",
@@ -367,7 +367,6 @@ globalThis.PROJECTS = [
       ],
       result:
         "Targeting the top 18% turns a <strong>2,719 MU loss</strong> into an <strong>expected profit of 1,173 MU</strong>, backed by a response model with ROC-AUC 0.89 and a 4-page Power BI dashboard.",
-      noLinksNote: "Code repository coming soon.",
     },
   },
   {
@@ -384,7 +383,7 @@ globalThis.PROJECTS = [
     timeframe: null,
     category: "data",
     stack: ["Python", "FP-Growth", "Apriori", "Association Rule Mining", "MovieLens"],
-    links: [], // TODO: add repo URL once pushed
+    links: [{ label: "Code on GitHub", url: "https://github.com/Ekansh-Patidar/MovieLens", type: "code" }],
     featured: false,
   },
 
