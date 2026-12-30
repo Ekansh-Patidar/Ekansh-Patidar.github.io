@@ -461,8 +461,9 @@ function aboutSection() {
       <section class="section" id="about" aria-labelledby="about-title">
         <div class="container about-grid">
           <div class="about-photo" data-reveal>
+            <span class="about-ring about-ring--back" aria-hidden="true"></span>
             <img src="assets/profile.webp" width="480" height="640" alt="Ekansh Patidar" loading="lazy" decoding="async" />
-            <span class="about-ring" aria-hidden="true"></span>
+            <span class="about-ring about-ring--front" aria-hidden="true"></span>
           </div>
           <div class="about-copy">
             <header class="section-head">
