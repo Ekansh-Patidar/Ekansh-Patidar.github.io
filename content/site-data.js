@@ -68,7 +68,7 @@ globalThis.SITE = {
     {
       role: "SDE Intern",
       company: "Safar Wanderlust",
-      companyUrl: "https://www.linkedin.com/company/safarwanderlust/",
+      companyUrl: "https://www.linkedin.com/company/safar-wanderlust/",
       dates: "Jan 2024 – Apr 2024",
       place: "Indore",
       context: null,
