@@ -166,15 +166,28 @@ function header(base, home) {
     </header>`;
 }
 
+
+// Decorative constellations (aria-hidden). Points are [x, y] in a 0-200 box.
+const CONSTELLATIONS = {
+  cassiopeia: { pts: [[6, 30], [52, 70], [92, 38], [140, 78], [190, 22]], lines: [[0, 1], [1, 2], [2, 3], [3, 4]] },
+  dipper: { pts: [[4, 22], [44, 10], [80, 20], [112, 44], [118, 88], [178, 96], [188, 50]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]] },
+};
+function constellation(name, cls) {
+  const c = CONSTELLATIONS[name];
+  const lines = c.lines.map(([a, b]) => `<line x1="${c.pts[a][0]}" y1="${c.pts[a][1]}" x2="${c.pts[b][0]}" y2="${c.pts[b][1]}" />`).join("");
+  const stars = c.pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 === 0 ? 2.6 : 2}" />`).join("");
+  return `<svg class="constellation ${cls}" viewBox="0 0 200 110" aria-hidden="true" focusable="false"><g class="c-lines">${lines}</g><g class="c-stars">${stars}</g></svg>`;
+}
+
 function footer(base) {
   return `
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© 2026 Ekansh Patidar · Hyderabad, India</p>
+        <p>© 2026 Ekansh Patidar · Thanks for visiting my corner of the universe.</p>
         <ul class="footer-links">
           <li><a href="mailto:${SITE.email}">Email</a></li>
           ${SITE.profiles.slice(0, 3).map((p) => `<li><a href="${p.url}" ${ext}>${p.label}</a></li>`).join("\n          ")}
-          <li><a href="${base}index.html#top">Back to top</a></li>
+          <li><a href="${base}index.html#top">Back to orbit ↑</a></li>
         </ul>
       </div>
     </footer>`;
@@ -215,6 +228,7 @@ function heroSection() {
             </div>
           </div>
           <div class="hero-art" aria-hidden="true">
+            <img class="hero-moon" src="assets/moon-full.webp" width="520" height="520" alt="" decoding="async" />
             <svg class="orbit-svg" viewBox="0 0 520 520" focusable="false">
               <defs>
                 <linearGradient id="ringA" x1="0" y1="0" x2="1" y2="1">
@@ -227,23 +241,41 @@ function heroSection() {
                   <stop offset="1" style="stop-color:var(--accent-eng)" />
                 </linearGradient>
                 <radialGradient id="core">
-                  <stop offset="0" style="stop-color:var(--accent-ai)" stop-opacity=".35" />
+                  <stop offset="0" style="stop-color:var(--accent-ai)" stop-opacity=".38" />
                   <stop offset="1" style="stop-color:var(--accent-ai)" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="pAmber" cx=".35" cy=".3" r=".75">
+                  <stop offset="0" stop-color="#ffe2b8" /><stop offset=".45" stop-color="#ffa45c" /><stop offset="1" stop-color="#7a2e1a" />
+                </radialGradient>
+                <radialGradient id="pViolet" cx=".35" cy=".3" r=".75">
+                  <stop offset="0" stop-color="#f3e8ff" /><stop offset=".45" stop-color="#b48cff" /><stop offset="1" stop-color="#3b1d7a" />
+                </radialGradient>
+                <radialGradient id="pTeal" cx=".35" cy=".3" r=".75">
+                  <stop offset="0" stop-color="#dcfffa" /><stop offset=".45" stop-color="#4fd8c8" /><stop offset="1" stop-color="#0d4b52" />
+                </radialGradient>
+                <radialGradient id="pPink" cx=".35" cy=".3" r=".75">
+                  <stop offset="0" stop-color="#ffe4f4" /><stop offset=".45" stop-color="#f47ad2" /><stop offset="1" stop-color="#6d1450" />
                 </radialGradient>
                 <path id="orbitOuter" d="M20 300a240 92 -16 1 0 480 -80a240 92 -16 1 0 -480 80" />
                 <path id="orbitInner" d="M70 330a190 70 14 1 0 380 -40a190 70 14 1 0 -380 40" />
               </defs>
-              <circle cx="260" cy="260" r="210" fill="url(#core)" />
-              <use href="#orbitOuter" fill="none" stroke="url(#ringA)" stroke-width="2" opacity=".8" />
-              <use href="#orbitInner" fill="none" stroke="url(#ringB)" stroke-width="1.5" opacity=".6" />
-              <circle r="9" style="fill:var(--accent-product)" class="planet"><animateMotion dur="26s" repeatCount="indefinite"><mpath href="#orbitOuter" /></animateMotion></circle>
-              <circle r="6" style="fill:var(--accent-ai-2)" class="planet"><animateMotion dur="26s" begin="-13s" repeatCount="indefinite"><mpath href="#orbitOuter" /></animateMotion></circle>
-              <circle r="7" style="fill:var(--accent-data)" class="planet"><animateMotion dur="19s" repeatCount="indefinite"><mpath href="#orbitInner" /></animateMotion></circle>
-              <circle r="5" style="fill:var(--accent-eng)" class="planet"><animateMotion dur="19s" begin="-9s" repeatCount="indefinite"><mpath href="#orbitInner" /></animateMotion></circle>
+              <circle cx="260" cy="260" r="215" fill="url(#core)" />
+              <use href="#orbitOuter" fill="none" stroke="url(#ringA)" stroke-width="2" opacity=".85" />
+              <use href="#orbitInner" fill="none" stroke="url(#ringB)" stroke-width="1.5" opacity=".65" />
+              <g class="planet">
+                <circle r="15" fill="url(#pAmber)" />
+                <ellipse rx="27" ry="7" fill="none" stroke="#ffd29a" stroke-opacity=".8" stroke-width="2.2" transform="rotate(-18)" />
+                <animateMotion dur="34s" repeatCount="indefinite"><mpath href="#orbitOuter" /></animateMotion>
+              </g>
+              <g class="planet"><circle r="9" fill="url(#pPink)" /><animateMotion dur="34s" begin="-17s" repeatCount="indefinite"><mpath href="#orbitOuter" /></animateMotion></g>
+              <g class="planet"><circle r="11" fill="url(#pTeal)" /><animateMotion dur="24s" repeatCount="indefinite"><mpath href="#orbitInner" /></animateMotion></g>
+              <g class="planet"><circle r="7" fill="url(#pViolet)" /><animateMotion dur="24s" begin="-11s" repeatCount="indefinite"><mpath href="#orbitInner" /></animateMotion></g>
             </svg>
             <img class="hero-avatar" src="assets/avatar-hands.webp" width="580" height="720" alt="" fetchpriority="high" />
           </div>
         </div>
+        ${constellation("cassiopeia", "constellation--hero")}
+        <div class="horizon" aria-hidden="true"><div class="horizon-planet"></div></div>
       </section>`;
 }
 
@@ -313,10 +345,11 @@ function workSection() {
   const rest = PROJECTS.filter((p) => !p.featured);
   const counts = Object.fromEntries(PROJECT_CATEGORIES.map((c) => [c.id, rest.filter((p) => p.category === c.id).length]));
   return `
-      <section class="section" id="work" aria-labelledby="work-title">
+      <section class="section has-moon" id="work" aria-labelledby="work-title">
+        <img class="moon moon--crescent" src="assets/moon-crescent.webp" width="314" height="314" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div class="container">
           <header class="section-head">
-            <p class="eyebrow">Selected work</p>
+            <p class="eyebrow">Selected work<span class="eyebrow-sub">Missions</span></p>
             <h2 id="work-title">Problems I've worked on, and what happened</h2>
             <p class="section-intro">Four projects with the decisions written up in full. Each one has a case study, and most have something live you can open.</p>
           </header>
@@ -342,10 +375,11 @@ ${rest.map(projectCard).join("\n")}
 
 function experienceSection() {
   return `
-      <section class="section" id="experience" aria-labelledby="experience-title">
+      <section class="section has-moon" id="experience" aria-labelledby="experience-title">
+        <img class="moon moon--ice" src="assets/moon-ice.webp" width="414" height="414" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div class="container">
           <header class="section-head">
-            <p class="eyebrow">Experience</p>
+            <p class="eyebrow">Experience<span class="eyebrow-sub">Flight log</span></p>
             <h2 id="experience-title">Where I've worked</h2>
           </header>
           <ol class="timeline">
@@ -381,7 +415,7 @@ function achievementsSection() {
       <section class="section" id="achievements" aria-labelledby="achievements-title">
         <div class="container">
           <header class="section-head">
-            <p class="eyebrow">Achievements</p>
+            <p class="eyebrow">Achievements<span class="eyebrow-sub">Bright spots</span></p>
             <h2 id="achievements-title">Ranks, rounds and reps</h2>
           </header>
           <ul class="achievement-grid">
@@ -402,10 +436,11 @@ function achievementsSection() {
 
 function skillsSection() {
   return `
-      <section class="section" id="skills" aria-labelledby="skills-title">
+      <section class="section has-moon" id="skills" aria-labelledby="skills-title">
+        <img class="moon moon--dark" src="assets/moon-dark.webp" width="420" height="420" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div class="container">
           <header class="section-head">
-            <p class="eyebrow">Skills</p>
+            <p class="eyebrow">Skills<span class="eyebrow-sub">On board</span></p>
             <h2 id="skills-title">What I bring to a team</h2>
           </header>
           <div class="skill-groups">
@@ -432,7 +467,7 @@ function aboutSection() {
           </div>
           <div class="about-copy">
             <header class="section-head">
-              <p class="eyebrow">About</p>
+              <p class="eyebrow">About<span class="eyebrow-sub">Origin story</span></p>
               <h2 id="about-title">A bit about me</h2>
             </header>
             ${SITE.about.map((t) => `<p>${esc(t)}</p>`).join("\n            ")}
@@ -460,11 +495,13 @@ function contactSection() {
     ...SITE.profiles.map((p) => [p.id, p.label, p.handle, p.url, true]),
   ];
   return `
-      <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <section class="section has-moon contact" id="contact" aria-labelledby="contact-title">
+        <img class="moon moon--crescent" src="assets/moon-crescent.webp" width="314" height="314" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div class="container">
           <div class="contact-panel" data-reveal>
+            ${constellation("dipper", "constellation--contact")}
             <div class="contact-intro">
-              <p class="eyebrow">Contact</p>
+              <p class="eyebrow">Contact<span class="eyebrow-sub">Open a channel</span></p>
               <h2 id="contact-title">Let's talk</h2>
               <p class="contact-availability"><span class="availability-dot" aria-hidden="true"></span>${esc(SITE.hero.availability)}.</p>
               <dl class="looking">

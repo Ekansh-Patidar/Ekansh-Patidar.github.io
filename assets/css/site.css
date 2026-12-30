@@ -83,6 +83,18 @@
   --star-rgb: 238, 235, 248;
   --shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.8);
   --glass: rgba(20, 17, 43, 0.72);
+  /* space scenery */
+  --horizon-top: #43308a;
+  --horizon-body: #1b1440;
+  --horizon-rim: rgba(221, 205, 255, 0.9);
+  --horizon-glow: rgba(167, 139, 250, 0.6);
+  --horizon-glow-2: rgba(99, 102, 241, 0.28);
+  --moon-glow: rgba(214, 218, 255, 0.16);
+  --moon-glow-2: rgba(167, 139, 250, 0.12);
+  --moon-opacity: 0.8;
+  --orbit-arc-opacity: 0.45;
+  --constellation-line: rgba(196, 181, 253, 0.32);
+  --constellation-star: #f5f0ff;
 }
 
 /* Light: warm off-white, same accent families darkened for contrast */
@@ -116,6 +128,17 @@
   --star-rgb: 90, 70, 140;
   --shadow: 0 18px 44px -26px rgba(60, 40, 90, 0.35);
   --glass: rgba(255, 253, 249, 0.78);
+  --horizon-top: #e4d4ff;
+  --horizon-body: #f1e9fb;
+  --horizon-rim: rgba(124, 58, 237, 0.55);
+  --horizon-glow: rgba(167, 139, 250, 0.5);
+  --horizon-glow-2: rgba(244, 122, 210, 0.2);
+  --moon-glow: rgba(90, 70, 140, 0.14);
+  --moon-glow-2: rgba(167, 139, 250, 0.14);
+  --moon-opacity: 0.9;
+  --orbit-arc-opacity: 0.4;
+  --constellation-line: rgba(91, 33, 182, 0.28);
+  --constellation-star: #6d28d9;
 }
 
 /* Per-element accent: set data-accent="product|ai|data|eng" */
@@ -199,13 +222,15 @@ button { font: inherit; color: inherit; }
 
 /* Background layers: canvas stars + nebula washes */
 .starfield,
+.starband,
 .nebula {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-.starfield { width: 100%; height: 100%; }
+.starfield,
+.starband { width: 100%; height: 100%; }
 .nebula {
   z-index: -2;
   background:
@@ -369,11 +394,12 @@ button { font: inherit; color: inherit; }
   color: var(--text-faint);
 }
 .eyebrow::before {
+  /* a tiny ringed planet trailing two moons */
   content: "";
-  width: 28px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent-ai), var(--accent-ai-2), var(--accent-product));
+  width: 40px;
+  height: 16px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23ffe2f6'/%3E%3Cstop offset='.5' stop-color='%23c084fc'/%3E%3Cstop offset='1' stop-color='%234c1d95'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='9' cy='8' r='5.2' fill='url(%23g)'/%3E%3Cellipse cx='9' cy='8' rx='8.6' ry='2.6' fill='none' stroke='%23f9a8d4' stroke-width='1.3' transform='rotate(-18 9 8)'/%3E%3Ccircle cx='25' cy='8' r='1.6' fill='%23fdba74'/%3E%3Ccircle cx='33' cy='8' r='1.1' fill='%235eead4'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 .cat-pill {
@@ -453,12 +479,92 @@ button { font: inherit; color: inherit; }
 
 /* ── 5. Home sections ────────────────────────────────────────────────────── */
 .section { padding-top: var(--section-y); }
-.section-head { max-width: 760px; margin-bottom: clamp(2rem, 4vw, 3rem); }
+main { overflow-x: clip; }
+.section-head { position: relative; max-width: 760px; margin-bottom: clamp(2rem, 4vw, 3rem); }
+/* faint dashed orbit sweeping behind each section heading */
+.section-head::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -3.5rem;
+  top: -2.2rem;
+  width: min(620px, 100%);
+  height: 190px;
+  pointer-events: none;
+  opacity: var(--orbit-arc-opacity);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 190'%3E%3Cellipse cx='310' cy='95' rx='300' ry='70' fill='none' stroke='%23a78bfa' stroke-width='1.2' stroke-dasharray='2 7' transform='rotate(-6 310 95)'/%3E%3Ccircle cx='596' cy='70' r='4' fill='%23f47ad2'/%3E%3C/svg%3E") no-repeat left top / 100% 100%;
+}
+.eyebrow-sub {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-style: italic;
+  color: var(--accent-ai);
+}
+.eyebrow-sub::before { content: "·"; margin: 0 0.5rem; color: var(--text-faint); font-style: normal; }
+
+/* Constellations */
+.constellation { position: absolute; pointer-events: none; overflow: visible; }
+.constellation .c-lines line { stroke: var(--constellation-line); stroke-width: 0.9; }
+.constellation .c-stars circle { fill: var(--constellation-star); filter: drop-shadow(0 0 3px var(--constellation-star)); }
+.constellation--hero { width: clamp(120px, 13vw, 190px); top: clamp(1rem, 3vw, 2.2rem); left: 50%; }
+.constellation--contact { width: 190px; right: 44%; bottom: 2.2rem; opacity: 0.85; }
+.contact-panel { position: relative; }
 .section-head h2 { font-size: var(--fs-2xl); line-height: var(--lh-heading); }
 .section-intro { margin: 1rem 0 0; color: var(--text-muted); font-size: var(--fs-md); }
 
 /* Hero */
-.hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem); }
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(5rem, 10vw, 8.5rem);
+}
+/* A planet's limb rising under the hero, lit from above */
+.horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(170px, 24vw, 320px);
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.horizon-planet {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: max(1000px, 165vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 0%, var(--horizon-top) 0%, var(--horizon-body) 18%, var(--surface-0) 55%);
+  box-shadow:
+    0 -1px 0 0 var(--horizon-rim),
+    0 -6px 24px 2px var(--horizon-glow),
+    0 -30px 120px 30px var(--horizon-glow-2);
+}
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Moons drifting at the page edges, as on the original site */
+.has-moon { position: relative; }
+.moon {
+  position: absolute;
+  z-index: -1;
+  height: auto;
+  pointer-events: none;
+  opacity: var(--moon-opacity);
+  animation: drift 18s ease-in-out infinite;
+}
+.moon--crescent { width: clamp(90px, 11vw, 170px); top: 4rem; right: max(-50px, calc((100vw - var(--container)) / 2 - 150px)); }
+.moon--ice { width: clamp(110px, 13vw, 200px); top: 2rem; left: max(-70px, calc((100vw - var(--container)) / 2 - 190px)); animation-duration: 22s; scale: -1 1; }
+.contact .moon--crescent { right: auto; left: max(-50px, calc((100vw - var(--container)) / 2 - 150px)); top: 1rem; transform: scaleX(-1); animation: none; }
+.moon--dark { width: clamp(120px, 14vw, 220px); top: 5rem; right: max(-80px, calc((100vw - var(--container)) / 2 - 200px)); animation-duration: 26s; }
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
@@ -498,6 +604,10 @@ button { font: inherit; color: inherit; }
 }
 .display-accent {
   display: block;
+  font-size: 0.62em;
+  line-height: 1.08;
+  margin-top: 0.12em;
+  letter-spacing: -0.03em;
   background: linear-gradient(100deg, var(--accent-ai) 0%, var(--accent-ai-2) 45%, var(--accent-product) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -531,7 +641,16 @@ button { font: inherit; color: inherit; }
   justify-self: center;
 }
 .orbit-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.planet { filter: drop-shadow(0 0 6px currentColor); }
+.hero-moon {
+  position: absolute;
+  top: -2%;
+  right: -4%;
+  width: 44%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 60px 6px var(--moon-glow), 0 0 160px 30px var(--moon-glow-2);
+  animation: drift 14s ease-in-out infinite;
+}
 .hero-avatar {
   position: absolute;
   left: 50%;
@@ -811,7 +930,6 @@ button { font: inherit; color: inherit; }
 .cs-main { max-width: calc(var(--measure) + 2 * var(--gutter)); padding-top: 2.5rem; }
 .back-link { display: inline-block; margin-bottom: 2rem; color: var(--text-muted); text-decoration: none; font-size: var(--fs-sm); }
 .back-link:hover { color: var(--text); }
-.cs-page .eyebrow::before { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 .cs-title { font-size: var(--fs-2xl); line-height: 1.08; margin-bottom: 1rem; }
 .cs-challenge { font-size: var(--fs-md); color: var(--text-muted); margin-bottom: 1.25rem; }
 .cs-role {
@@ -974,6 +1092,14 @@ button { font: inherit; color: inherit; }
   .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
 }
 
+@media (max-width: 760px) {
+  .moon { display: none; }
+  .constellation--contact { display: none; }
+  .constellation--hero { display: none; }
+  .display-accent { font-size: 0.7em; }
+  .section-head::after { left: -1rem; }
+}
+
 @media (max-width: 560px) {
   .about-ring { inset: 8% -5%; }
   .header-resume { display: none; }
@@ -1022,7 +1148,7 @@ button { font: inherit; color: inherit; }
     --shadow: none;
   }
   body { font-size: 11pt; background: #fff; color: #000; }
-  .starfield, .nebula, .site-header, .hero-art, .skip-link, .filters, .card-actions .btn--accent, .about-photo, .social-row { display: none !important; }
+  .starfield, .starband, .nebula, .horizon, .moon, .constellation, .site-header, .hero-art, .skip-link, .filters, .card-actions .btn--accent, .about-photo, .social-row { display: none !important; }
   .js [data-reveal] { opacity: 1 !important; transform: none !important; }
   .section, .hero { padding-top: 1.25rem; }
   .feature-card, .project-card, .timeline-item, .achievement, .skill-group, .contact-panel, .decision, .test-steps li {

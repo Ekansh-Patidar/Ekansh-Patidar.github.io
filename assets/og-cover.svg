@@ -71,14 +71,15 @@
 
   <!-- text -->
   <g font-family="'Bricolage Grotesque', Inter, 'Segoe UI', Arial, sans-serif" font-weight="800" letter-spacing="-2.5">
-    <text x="78" y="232" font-size="80" fill="#eeebf8">I write the PRD</text>
-    <text x="78" y="320" font-size="80" fill="url(#ink)">and build the AI.</text>
+    <text x="78" y="238" font-size="88" fill="#eeebf8">Hi, I'm Ekansh.</text>
+    <text x="78" y="306" font-size="50" letter-spacing="-1.5" fill="url(#ink)">Welcome to my little corner</text>
+    <text x="78" y="362" font-size="50" letter-spacing="-1.5" fill="url(#ink)">of the universe.</text>
   </g>
   <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
-    <text x="80" y="398" font-size="34" font-weight="700" fill="#eeebf8">Ekansh Patidar</text>
-    <text x="80" y="440" font-size="24" font-weight="500" fill="#bdb7d6">M.Tech, Product Design and Management · IIIT Hyderabad</text>
-    <circle cx="88" cy="503" r="6" fill="#6ee7a8"/>
-    <text x="106" y="511" font-size="22" font-weight="500" fill="#bdb7d6">Open to internships and full-time roles from January 2027 onwards</text>
-    <text x="80" y="572" font-size="22" font-weight="600" fill="#eeebf8" opacity="0.9">ekansh-patidar.github.io</text>
+    <text x="80" y="438" font-size="26" font-weight="600" fill="#eeebf8">Ekansh Patidar · Product &amp; AI</text>
+    <text x="80" y="474" font-size="22" font-weight="500" fill="#bdb7d6">M.Tech, Product Design and Management · IIIT Hyderabad</text>
+    <circle cx="88" cy="522" r="6" fill="#6ee7a8"/>
+    <text x="106" y="530" font-size="21" font-weight="500" fill="#bdb7d6">Open to internships and full-time roles from January 2027 onwards</text>
+    <text x="80" y="584" font-size="21" font-weight="600" fill="#eeebf8" opacity="0.9">ekansh-patidar.github.io</text>
   </g>
 </svg>

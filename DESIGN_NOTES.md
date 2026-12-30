@@ -52,24 +52,47 @@ A card, filter or chip sets `data-accent` and inherits `--accent` / `--accent-2`
 - Both are variable, latin-subset WOFF2 files, self-hosted, about 126 KB together.
 - Display sizes use `clamp()` so headings scale smoothly from 360 px to desktop.
 
-**Motion.** Motion is limited to three things, and each has a job:
-- The starfield gives depth.
-- The hero orbit carries the identity.
+**Motion.** Each moving thing has a job:
+- The starfield gives depth, with an occasional shooting star.
+- The hero orbit and the drifting moons carry the identity.
 - A short fade-up as sections enter the screen gives pacing.
 
-Under `prefers-reduced-motion` all three stop:
-- The starfield draws one static frame.
+Under `prefers-reduced-motion` all of it stops:
+- The starfield draws one static frame, with no shooting stars.
 - The orbit's SMIL animation is paused.
-- Reveals are skipped.
+- Moon drift and reveals are skipped.
 
 The starfield also pauses when the tab is hidden.
 
-**Starfield.** It is a 2D `<canvas>` with three depth layers and a slow twinkle, replacing Three.js. It looks the same at this scale for a fraction of the cost, with no 600 KB library.
+### Making the space theme read at a glance
+
+The first redesign used a starfield, faint nebula blobs and a small orbit. That read as "dark tech site", not space. A second survey of space-themed portfolios found the same split:
+- sites that rely on a starfield alone read as generic (Naresh-Khatri/3d-portfolio);
+- sites that read as space show a recognisable celestial object up front: a black-hole arc (sanidhyy/space-portfolio), a 3D Earth (adrianhajdin/project_3D_developer_portfolio), or one ringed-planet illustration (ttomczak3/Milky-Way).
+
+The heavy versions (Three.js, GLTF models, video backgrounds) were ruled out. These devices give the same read with CSS, SVG and a 2D canvas:
+
+| Device | Where | How |
+|---|---|---|
+| Planet horizon | Bottom of the hero | One very wide circle with only its top arc showing, a lit rim and layered `box-shadow` atmosphere, faded out with a mask |
+| Real moons | Behind the avatar, and drifting at the page edges | The moon photos from the original site, cut into transparent WebP discs (about 80 KB for all four). They tie the redesign to the first version of the site. |
+| Shaded planets | On the hero orbits | Radial-gradient spheres lit from the top-left; one has a ring |
+| Ringed-planet glyph | Every section label | A tiny SVG that replaces the plain line |
+| Constellations | Hero (Cassiopeia), contact panel (Big Dipper) | Inline SVG: thin lines and glowing points |
+| Milky Way band | Behind everything | Drawn once on its own static canvas: a diagonal haze plus a dense river of faint stars |
+| Star glints and shooting stars | Starfield | Pre-rendered four-point sprites for the brightest stars; a meteor every 3.5–9.5 seconds |
+| Dashed orbit arcs | Behind section headings | A faint dashed ellipse with one small planet |
+
+Copy carries the theme quietly. Labels stay plain, with a small italic sub-label: "Selected work · *Missions*", "Experience · *Flight log*", "Contact · *Open a channel*". The footer reads "Back to orbit ↑".
+
+Body text never sits on a glow. Scenery is behind content (`z-index: -1`), the edge moons sit in the page gutters and are hidden below 760 px, and axe still reports no contrast issues in either theme.
+
+**Rendering cost.** The Milky Way band is static. Glints are sprites, so no gradient is built per frame. The canvas is capped at 1.5× pixel density and redraws at about 30 fps. No SVG filters animate.
 
 ## 3. Information architecture
 
 Order on the home page:
-1. **Hero.** Both tracks (Product, AI), the headline, a two-sentence intro, availability with locations, and the resume and work buttons. The tracks and availability are above the fold at 360 × 780.
+1. **Hero.** Both tracks (Product, AI), the greeting, a short personal intro, availability with locations, and the resume and work buttons. The tracks and availability are above the fold at 360 × 780.
 2. **Currently.** Five short facts: studying, the internship just finished, latest ship, recent competition, GATE.
 3. **Selected work.** Four featured cards, then "More projects": the other nine in a filterable grid.
 4. Experience, Achievements, Skills, About (with education), Contact.
@@ -91,13 +114,17 @@ The modal hid content from crawlers and couldn't be linked to. The 3D scene made
 
 ## 4. Headline
 
-Three options were considered:
+The hero first said "I write the PRD and build the AI." It was accurate, but it read as a pitch. The opening line should welcome a visitor and say who they're meeting before saying what he does. So the hero now opens with:
 
-- **A.** "Product decisions, backed by evidence." The most product-led, but generic.
-- **B.** "I write the PRD and build the AI." **Chosen.**
-- **C.** "Research that gets adopted, and AI that's measured." Accurate, but too long for the hero.
+> **Hi, I'm Ekansh.**
+> *Welcome to my little corner of the universe.*
 
-B won because it says in eight words what makes the profile unusual: product work plus building. Every half of it is backed on the page: the Krypton PRDs, plus Sitechat and the fine-tuned Mistral 7B.
+The second line also sets up the space theme. The intro under it is personal rather than technical: understanding people first and building second, the M.Tech, and an invitation to say hi. The role detail moved to the Product / AI track chips above the headline, and the facts sit in the "Currently" strip just below.
+
+Earlier options, for the record:
+- "Product decisions, backed by evidence."
+- "I write the PRD and build the AI." (used in the first redesign)
+- "Research that gets adopted, and AI that's measured."
 
 ## 5. Build: why a tiny generator instead of Babel or Vite
 

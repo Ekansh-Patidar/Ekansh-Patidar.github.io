@@ -24,13 +24,13 @@ globalThis.SITE = {
   ],
 
   hero: {
-    headline: ["I write the PRD", "and build the AI."],
+    headline: ["Hi, I'm Ekansh.", "Welcome to my little corner of the universe."],
     tracks: [
       { accent: "product", label: "Product", roles: "APM · Product Analyst · Technical PM" },
       { accent: "ai", label: "AI", roles: "AI Product · RAG · Fine-tuning · LLM evaluation" },
     ],
     intro:
-      "I'm pursuing an M.Tech in Product Design and Management at IIIT Hyderabad and most recently interned as a Product Manager at Krypton AI Technologies. I come from computer science and still build AI products myself, so my product decisions start from what the technology can actually do.",
+      "I'm someone who likes to understand people first and build second. These days I'm doing my M.Tech in Product Design and Management at IIIT Hyderabad, and what I enjoy most is turning messy, real-world problems into things people actually like using. Have a look around, and say hi if something here sparks a conversation.",
     availability: "Open to internships and full-time roles from January 2027 onwards",
   },
 
