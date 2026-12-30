@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Renders assets/og-cover.svg with the site's own fonts so headless Chrome can screenshot it.
+     Serve the repo root (python -m http.server 8765) and see README, "Link-preview image". -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG render</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+  html, body { margin: 0; background: #0c0a1a; overflow: hidden; }
+  #og svg { display: block; width: 1200px; height: 630px; }
+</style>
+</head>
+<body>
+<div id="og"></div>
+<script>
+  fetch("../assets/og-cover.svg").then((r) => r.text()).then(async (svg) => {
+    document.getElementById("og").innerHTML = svg;
+    await document.fonts.load('800 80px "Bricolage Grotesque"');
+    await document.fonts.load('500 24px "Inter"');
+    document.body.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>

@@ -1,50 +1,84 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <!-- Source for assets/og-cover.png (1200x630 link-preview image). See README for export. -->
+  <!-- Source for assets/og-cover.png (1200x630 link preview). Export: see README, "Link-preview image". -->
   <defs>
-    <radialGradient id="glow" cx="78%" cy="38%" r="55%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    <radialGradient id="neb1" cx="88%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8A2BE2"/>
-      <stop offset="50%" stop-color="#FF8C00"/>
-      <stop offset="100%" stop-color="#FF1493"/>
+    <radialGradient id="neb2" cx="0%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="neb3" cx="10%" cy="105%" r="55%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="neb4" cx="80%" cy="95%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b794ff"/>
+      <stop offset="55%" stop-color="#f47ad2"/>
+      <stop offset="100%" stop-color="#ffb86b"/>
     </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b794ff"/>
+      <stop offset="50%" stop-color="#f47ad2"/>
+      <stop offset="100%" stop-color="#4fd8c8"/>
+    </linearGradient>
+    <radialGradient id="planet" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ffb86b"/>
+      <stop offset="55%" stop-color="#f47ad2"/>
+      <stop offset="100%" stop-color="#6b3fd4"/>
+    </radialGradient>
   </defs>
-  <rect width="1200" height="630" fill="#000"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <rect width="1200" height="630" fill="#0c0a1a"/>
+  <rect width="1200" height="630" fill="url(#neb1)"/>
+  <rect width="1200" height="630" fill="url(#neb2)"/>
+  <rect width="1200" height="630" fill="url(#neb3)"/>
+  <rect width="1200" height="630" fill="url(#neb4)"/>
 
   <!-- stars -->
-  <g fill="#fff">
-    <circle cx="90" cy="70" r="1.4" opacity="0.7"/><circle cx="240" cy="540" r="1.2" opacity="0.5"/>
-    <circle cx="420" cy="40" r="1" opacity="0.6"/><circle cx="610" cy="590" r="1.4" opacity="0.5"/>
-    <circle cx="700" cy="90" r="1.1" opacity="0.6"/><circle cx="1130" cy="60" r="1.5" opacity="0.7"/>
-    <circle cx="1160" cy="560" r="1.2" opacity="0.6"/><circle cx="980" cy="600" r="1" opacity="0.5"/>
-    <circle cx="560" cy="300" r="0.9" opacity="0.4"/><circle cx="1060" cy="250" r="1" opacity="0.5"/>
-    <circle cx="40" cy="380" r="1.1" opacity="0.5"/><circle cx="820" cy="40" r="1" opacity="0.5"/>
+  <g fill="#eeebf8">
+    <circle cx="90" cy="60" r="1.4" opacity="0.7"/><circle cx="250" cy="585" r="1.2" opacity="0.5"/>
+    <circle cx="430" cy="36" r="1" opacity="0.6"/><circle cx="640" cy="600" r="1.4" opacity="0.5"/>
+    <circle cx="720" cy="70" r="1.1" opacity="0.6"/><circle cx="1150" cy="48" r="1.5" opacity="0.8"/>
+    <circle cx="1165" cy="575" r="1.2" opacity="0.6"/><circle cx="990" cy="605" r="1" opacity="0.5"/>
+    <circle cx="700" cy="330" r="0.9" opacity="0.4"/><circle cx="1110" cy="300" r="1" opacity="0.5"/>
+    <circle cx="36" cy="400" r="1.1" opacity="0.5"/><circle cx="860" cy="30" r="1" opacity="0.5"/>
+    <circle cx="790" cy="520" r="1.3" opacity="0.6"/><circle cx="960" cy="150" r="0.9" opacity="0.5"/>
   </g>
 
-  <!-- orbital rings, right side -->
-  <g transform="translate(1010 270) rotate(-18)">
-    <ellipse rx="260" ry="96" fill="none" stroke="url(#orbit)" stroke-width="1.6" opacity="0.55"/>
-    <ellipse rx="220" ry="78" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.28"/>
-    <ellipse rx="140" ry="48" fill="none" stroke="#fff" stroke-width="1" opacity="0.18"/>
-    <circle cx="260" cy="0" r="7" fill="#fff"/>
-    <circle cx="-150" cy="-63" r="4" fill="#fff" opacity="0.8"/>
+  <!-- orbit, right side -->
+  <g transform="translate(955 300) rotate(-20)">
+    <ellipse rx="215" ry="82" fill="none" stroke="url(#ring)" stroke-width="2" opacity="0.8"/>
+    <ellipse rx="160" ry="58" fill="none" stroke="#eeebf8" stroke-width="1" opacity="0.18"/>
+    <circle cx="215" cy="0" r="7" fill="#f47ad2"/>
+    <circle cx="-120" cy="-48" r="4.5" fill="#4fd8c8"/>
   </g>
-  <circle cx="1010" cy="270" r="46" fill="#111" stroke="#fff" stroke-opacity="0.35" stroke-width="1.5"/>
-  <circle cx="1010" cy="270" r="46" fill="url(#glow)"/>
+  <circle cx="955" cy="300" r="58" fill="url(#planet)"/>
+  <ellipse cx="955" cy="300" rx="92" ry="20" fill="none" stroke="#ffb86b" stroke-opacity="0.55" stroke-width="2" transform="rotate(-20 955 300)"/>
+
+  <!-- track chips -->
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">
+    <rect x="80" y="92" width="118" height="36" rx="18" fill="#ffb86b"/>
+    <text x="139" y="116" text-anchor="middle" fill="#0c0a1a">PRODUCT</text>
+    <rect x="210" y="92" width="62" height="36" rx="18" fill="#b794ff"/>
+    <text x="241" y="116" text-anchor="middle" fill="#0c0a1a">AI</text>
+  </g>
 
   <!-- text -->
-  <g font-family="Inter, 'Segoe UI', Arial, sans-serif" fill="#fff">
-    <text x="80" y="150" font-size="22" font-weight="600" letter-spacing="4" opacity="0.6">PORTFOLIO</text>
-    <text x="80" y="235" font-size="76" font-weight="700" letter-spacing="-2">Ekansh Patidar</text>
-    <text x="80" y="305" font-size="40" font-weight="600">Product &amp; AI</text>
-    <text x="80" y="360" font-size="30" font-weight="400" fill-opacity="0.75">I write the PRD and build the AI.</text>
-
-    <rect x="80" y="405" width="560" height="1" fill="#fff" opacity="0.2"/>
-    <text x="80" y="450" font-size="24" font-weight="500" fill-opacity="0.85">M.Tech, Product Design and Management · IIIT Hyderabad</text>
-    <text x="80" y="490" font-size="22" font-weight="400" fill-opacity="0.65">Open to internships and full-time roles from Jan 2027</text>
-    <text x="80" y="565" font-size="22" font-weight="600" fill-opacity="0.9">ekansh-patidar.github.io</text>
+  <g font-family="'Bricolage Grotesque', Inter, 'Segoe UI', Arial, sans-serif" font-weight="800" letter-spacing="-2.5">
+    <text x="78" y="232" font-size="80" fill="#eeebf8">I write the PRD</text>
+    <text x="78" y="320" font-size="80" fill="url(#ink)">and build the AI.</text>
+  </g>
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <text x="80" y="398" font-size="34" font-weight="700" fill="#eeebf8">Ekansh Patidar</text>
+    <text x="80" y="440" font-size="24" font-weight="500" fill="#bdb7d6">M.Tech, Product Design and Management · IIIT Hyderabad</text>
+    <circle cx="88" cy="503" r="6" fill="#6ee7a8"/>
+    <text x="106" y="511" font-size="22" font-weight="500" fill="#bdb7d6">Open to internships and full-time roles from January 2027 onwards</text>
+    <text x="80" y="572" font-size="22" font-weight="600" fill="#eeebf8" opacity="0.9">ekansh-patidar.github.io</text>
   </g>
 </svg>
